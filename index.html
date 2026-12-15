@@ -3,165 +3,582 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Kai Tồ Audio - Thế Giới Truyện & Audio</title>
-    <meta name="description" content="Trang web tổng hợp video, truyện tranh và audio review chất lượng cao.">
+    <title>Kai Tồ Review - Audio Truyện – Nghe Mỗi Ngày</title>
+    <meta name="description" content="Nền tảng nghe Audio Truyện của Kai Tồ Review – Những câu chuyện hay, nghe mọi lúc, mọi nơi.">
     <meta name="robots" content="index, follow">
-    
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👑</text></svg>">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
         :root {
-            /* DARK MODE (Mặc định) */
-            --bg-body: #09131c; --bg-surface: rgba(20, 35, 50, 0.88); --bg-header: rgba(9, 19, 28, 0.9);
-            --text-main: #f8fafc; --text-sub: #94a3b8;
-            --primary: #8b5cf6; --primary-hover: #7c3aed; --accent: #38bdf8;
-            --border-color: rgba(255,255,255,0.12);
-            --shadow: 0 4px 20px rgba(0,0,0,0.5);
+            /* NOEL NIGHT THEME (Mặc định) */
+            --bg-body: #07111e;
+            --bg-night-grad: radial-gradient(circle at 15% 10%, rgba(185, 28, 28, 0.18), transparent 42%),
+                             radial-gradient(circle at 85% 15%, rgba(21, 128, 61, 0.22), transparent 45%),
+                             radial-gradient(circle at 50% 85%, rgba(234, 179, 8, 0.08), transparent 50%),
+                             linear-gradient(180deg, #07111e 0%, #091a24 55%, #060e18 100%);
+            --bg-surface: #0f2233;
+            --bg-surface-2: #152e44;
+            --bg-header: rgba(7, 17, 30, 0.9);
+            --text-main: #f8fafc;
+            --text-sub: #a3b8cc;
+            --primary: #dc2626;
+            --primary-hover: #b91c1c;
+            --pine: #16a34a;
+            --pine-dark: #14532d;
+            --gold: #facc15;
+            --gold-soft: rgba(250, 204, 21, 0.16);
+            --border-color: rgba(248, 250, 252, 0.12);
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
         }
 
         .light-mode {
-            /* LIGHT MODE */
-            --bg-body: #eef5f9; --bg-surface: rgba(255, 255, 255, 0.92); --bg-header: rgba(255, 255, 255, 0.95);
-            --text-main: #0f172a; --text-sub: #475569;
-            --primary: #6d28d9; --primary-hover: #5b21b6; --accent: #0284c7;
-            --border-color: rgba(0,0,0,0.1);
-            --shadow: 0 4px 20px rgba(0,0,0,0.05);
+            /* NOEL SNOW DAY THEME */
+            --bg-body: #f4f8fb;
+            --bg-night-grad: radial-gradient(circle at 15% 10%, rgba(220, 38, 38, 0.08), transparent 42%),
+                             radial-gradient(circle at 85% 15%, rgba(21, 128, 61, 0.09), transparent 45%),
+                             linear-gradient(180deg, #f7fafc 0%, #eef5f9 100%);
+            --bg-surface: #ffffff;
+            --bg-surface-2: #f1f5f9;
+            --bg-header: rgba(255, 255, 255, 0.95);
+            --text-main: #0f172a;
+            --text-sub: #475569;
+            --primary: #b91c1c;
+            --primary-hover: #991b1b;
+            --pine: #15803d;
+            --pine-dark: #dcfce7;
+            --gold: #ca8a04;
+            --gold-soft: rgba(202, 138, 4, 0.12);
+            --border-color: rgba(15, 23, 42, 0.12);
+            --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Be Vietnam Pro', sans-serif; }
-        
-        html, body { 
-            overscroll-behavior-y: contain; 
-            background-color: var(--bg-body);
-            /* NỀN GIÁNG SINH DARK MODE: Bầu trời đêm Noel + ánh đèn ấm & thông xanh mờ */
-            background-image: 
-                radial-gradient(circle at 15% 15%, rgba(220, 38, 38, 0.16) 0%, transparent 40%),
-                radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.16) 0%, transparent 40%),
-                radial-gradient(circle at 50% 80%, rgba(245, 158, 11, 0.12) 0%, transparent 50%),
-                linear-gradient(180deg, #07111a 0%, #0d1f2d 50%, #131c2e 100%);
+
+        html, body {
+            overscroll-behavior-y: contain;
+            background: var(--bg-body);
+            background-image: var(--bg-night-grad);
             background-attachment: fixed;
-            color: var(--text-main); 
-            transition: background 0.3s, color 0.3s; 
-            padding-bottom: 70px; 
-        }
-
-        /* NỀN GIÁNG SINH LIGHT MODE: Tuyết trắng & ánh vàng/đỏ lễ hội dịu nhẹ */
-        body.light-mode {
-            background-image: 
-                radial-gradient(circle at 15% 15%, rgba(239, 68, 68, 0.1) 0%, transparent 40%),
-                radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.1) 0%, transparent 40%),
-                radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.1) 0%, transparent 50%),
-                linear-gradient(180deg, #e6f2f8 0%, #f4f8fb 50%, #fdf6f6 100%);
-        }
-
-        /* HIỆU ỨNG TUYẾT RƠI NHẸ NỀN GIÁNG SINH */
-        .christmas-bg-effects {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 1;
-            overflow: hidden;
-        }
-        .snowflake {
-            position: absolute;
-            top: -10%;
-            color: #fff;
-            user-select: none;
-            opacity: 0.55;
-            animation: snowfall linear infinite;
-            text-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
-        }
-        body.light-mode .snowflake {
-            color: #93c5fd;
-            opacity: 0.7;
-        }
-        @keyframes snowfall {
-            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); }
-            50% { transform: translateY(50vh) translateX(15px) rotate(180deg); }
-            100% { transform: translateY(110vh) translateX(-10px) rotate(360deg); }
-        }
-
-        /* Đảm bảo nội dung nằm trên lớp hiệu ứng nền */
-        header, #main-view, #detail-view, #list-view, footer {
-            position: relative;
-            z-index: 2;
+            color: var(--text-main);
+            transition: background 0.3s, color 0.3s;
+            padding-bottom: 120px;
+            min-height: 100vh;
         }
 
         body.is-landscape { overflow: hidden !important; }
         a { text-decoration: none; color: inherit; }
 
-        #global-loader { position: fixed; inset: 0; background: var(--bg-body); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: 0.5s; }
-        .spinner { width: 50px; height: 50px; border: 5px solid var(--border-color); border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 15px;}
-        @keyframes spin { to { transform: rotate(360deg); } }
-        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
-
-        audio::-webkit-media-controls-enclosure { border-radius: 15px; background-color: var(--bg-surface); }
-
-        header { position: sticky; top: 0; z-index: 1000; background: var(--bg-header); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); padding: 12px 20px; transition: 0.3s;}
-        .header-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 8px; color: var(--text-main); }
-        .logo span { color: var(--primary); }
-        .header-actions { display: flex; align-items: center; gap: 15px; }
-        .icon-btn { background: none; border: none; color: var(--text-main); font-size: 20px; cursor: pointer; transition: 0.3s; }
-        .icon-btn:hover { color: var(--primary); }
-        
-        .user-profile-btn { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; font-weight: bold; background: var(--bg-surface); padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border-color); transition: 0.3s;}
-        .user-profile-btn:hover { border-color: var(--primary); }
-        .user-profile-btn img { width: 24px; height: 24px; border-radius: 50%; }
-
-        .search-bar-container { max-width: 1200px; margin: 15px auto; padding: 0 20px; }
-        .search-input-wrapper { position: relative; width: 100%; }
-        .search-input-wrapper i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-sub); }
-        .search-input { width: 100%; padding: 12px 20px 12px 45px; border-radius: 30px; border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--text-main); font-size: 15px; outline: none; transition: 0.3s; box-shadow: var(--shadow);}
-        .search-input:focus { border-color: var(--primary); }
-
-        .banner { max-width: 1200px; margin: 0 auto 25px; padding: 0 20px; text-align: center; }
-        .banner-inner { position: relative; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); line-height: 0; }
-        .banner-img-main { width: 100%; height: auto; display: block; object-fit: cover; border-radius: 20px; border: 1px solid var(--border-color); }
-        .btn-explore { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); background: rgba(139, 92, 246, 0.85); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.3); color: #fff; padding: 10px 30px; border-radius: 25px; font-weight: bold; font-size: 15px; cursor: pointer; box-shadow: 0 8px 25px rgba(0,0,0,0.4); transition: 0.3s; white-space: nowrap; line-height: normal; display: flex; align-items: center; gap: 8px;}
-        .btn-explore:hover { background: var(--primary); transform: translateX(-50%) translateY(-3px); border-color: rgba(255, 255, 255, 0.6); }
-
-        .category-scroll { display: flex; gap: 10px; overflow-x: auto; padding: 0 20px 15px; max-width: 1200px; margin: 0 auto; scrollbar-width: none; }
-        .category-scroll::-webkit-scrollbar { display: none; }
-        .cat-pill { flex-shrink: 0; padding: 10px 22px; border-radius: 20px; background: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-sub); font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.3s; }
-        .cat-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-        .section-title { max-width: 1200px; margin: 0 auto 15px; padding: 0 20px; font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
-        .grid-container { max-width: 1200px; margin: 0 auto 40px; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; }
-        
-        .card { background: var(--bg-surface); backdrop-filter: blur(6px); border-radius: 16px; overflow: hidden; border: 1px solid var(--border-color); transition: 0.3s; cursor: pointer; display: flex; flex-direction: column; box-shadow: var(--shadow);}
-        .card:hover { transform: translateY(-5px); border-color: var(--primary); }
-        .card-thumb-wrap { position: relative; width: 100%; aspect-ratio: 16/9; background: #000;}
-        .card-thumb { width: 100%; height: 100%; object-fit: cover; }
-        .badge-hot { position: absolute; top: 10px; left: 10px; background: #ef4444; color: #fff; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.4); }
-        .badge-ep-count { position: absolute; top: 10px; right: 10px; background: rgba(139, 92, 246, 0.9); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 10px; backdrop-filter: blur(4px); }
-        .badge-date { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.75); color: #fff; font-size: 11px; padding: 4px 9px; border-radius: 10px; backdrop-filter: blur(4px); }
-        
-        .card-info { padding: 16px; display: flex; flex-direction: column; flex-grow: 1;}
-        .card-title { font-size: 16px; font-weight: 800; line-height: 1.4; margin-bottom: 8px; color: var(--text-main); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        .card-desc { font-size: 13px; color: var(--text-sub); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-
-        @media (max-width: 600px) {
-            .grid-container { grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 0 15px; }
-            .card-info { padding: 12px; }
-            .card-title { font-size: 14px; line-height: 1.35; }
-            .card-desc { font-size: 12px; }
-            .btn-explore { bottom: 12px; padding: 8px 18px; font-size: 13px; }
+        /* DẢI ĐÈN NOEL PHÍA TRÊN */
+        .christmas-lights {
+            position: sticky;
+            top: 0;
+            z-index: 1002;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 14px;
+            background: linear-gradient(90deg, #091522, #102638, #091522);
+            border-bottom: 1px solid rgba(250, 204, 21, 0.2);
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .bulb {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: bulbGlow 2.4s infinite ease-in-out;
+        }
+        .bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 8px #ef4444; animation-delay: 0s; }
+        .bulb:nth-child(4n+2) { background: #22c55e; box-shadow: 0 0 8px #22c55e; animation-delay: 0.5s; }
+        .bulb:nth-child(4n+3) { background: #facc15; box-shadow: 0 0 8px #facc15; animation-delay: 1s; }
+        .bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; animation-delay: 1.5s; }
+        @keyframes bulbGlow {
+            0%, 100% { opacity: 0.45; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.15); }
         }
 
-        #detail-view { display: none; padding-top: 10px; padding-bottom: 50px;}
-        .player-wrapper { max-width: 1000px; margin: 0 auto; background: #000; aspect-ratio: 16/9; position: relative; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow);}
+        /* HIỆU ỨNG TUYẾT RƠI NHẸ */
+        #snow-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            overflow: hidden;
+        }
+        .snowflake {
+            position: fixed;
+            top: -16px;
+            color: rgba(255, 255, 255, 0.72);
+            user-select: none;
+            pointer-events: none;
+            will-change: transform;
+            animation: snowFall linear forwards;
+            text-shadow: 0 0 6px rgba(250, 204, 21, 0.25);
+        }
+        .light-mode .snowflake {
+            color: rgba(14, 116, 144, 0.35);
+            text-shadow: none;
+        }
+        @keyframes snowFall {
+            0% { transform: translate3d(0, -10px, 0) rotate(0deg); }
+            100% { transform: translate3d(var(--drift, 24px), 105vh, 0) rotate(320deg); }
+        }
+        body.no-effects #snow-layer,
+        body.no-effects .christmas-lights,
+        body.no-effects .player-snow-sparkles {
+            display: none !important;
+        }
+
+        /* LOADING SPINNER */
+        #global-loader { position: fixed; inset: 0; background: var(--bg-body); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: 0.4s; }
+        .spinner { width: 48px; height: 48px; border: 4px solid var(--border-color); border-top-color: var(--primary); border-right-color: var(--gold); border-radius: 50%; animation: spin 0.9s linear infinite; margin-bottom: 14px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+        @keyframes twinkle { 0%, 100% { opacity: 0.35; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.15); } }
+
+        /* HEADER */
+        header {
+            position: sticky;
+            top: 14px;
+            z-index: 1000;
+            background: var(--bg-header);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 18px;
+            transition: padding 0.25s ease, background 0.3s ease, box-shadow 0.25s ease;
+        }
+        header.scrolled {
+            padding: 6px 18px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+        }
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand-wrap { display: flex; flex-direction: column; }
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-main);
+            transition: font-size 0.25s ease;
+        }
+        header.scrolled .logo { font-size: 18px; }
+        .logo span { color: var(--gold); }
+        .brand-tagline {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        header.scrolled .brand-tagline { display: none; }
+
+        .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .icon-btn {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-size: 15px;
+            padding: 7px 11px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .icon-btn:hover { border-color: var(--gold); color: var(--gold); }
+        .effect-toggle-btn.off { opacity: 0.75; border-style: dashed; }
+
+        .user-profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.22), rgba(21, 128, 61, 0.22));
+            padding: 7px 13px;
+            border-radius: 20px;
+            border: 1px solid rgba(250, 204, 21, 0.4);
+            color: var(--text-main);
+            transition: 0.25s;
+            white-space: nowrap;
+        }
+        .user-profile-btn:hover { border-color: var(--gold); transform: translateY(-1px); }
+        .user-profile-btn img { width: 22px; height: 22px; border-radius: 50%; }
+
+        /* MENU ĐIỀU HƯỚNG DESKTOP */
+        .desktop-nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-top: 2px;
+        }
+        .desktop-nav::-webkit-scrollbar { display: none; }
+        .top-nav-link {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-sub);
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .top-nav-link:hover { color: var(--text-main); background: var(--bg-surface); }
+        .top-nav-link.active {
+            color: #fff;
+            background: linear-gradient(135deg, var(--primary), #991b1b);
+            border-color: rgba(250, 204, 21, 0.35);
+        }
+
+        /* THANH TÌM KIẾM */
+        .search-bar-container { max-width: 1200px; margin: 16px auto 12px; padding: 0 20px; }
+        .search-input-wrapper { position: relative; width: 100%; }
+        .search-input-wrapper i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--gold); }
+        .search-input {
+            width: 100%;
+            padding: 12px 20px 12px 44px;
+            border-radius: 28px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-surface);
+            color: var(--text-main);
+            font-size: 14px;
+            outline: none;
+            transition: 0.25s;
+            box-shadow: var(--shadow);
+        }
+        .search-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+
+        /* HERO AUDIO NOEL */
+        .hero-section {
+            max-width: 1200px;
+            margin: 0 auto 22px;
+            padding: 0 20px;
+        }
+        .hero-card {
+            position: relative;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid rgba(250, 204, 21, 0.28);
+            background: linear-gradient(135deg, rgba(153, 27, 27, 0.88), rgba(20, 83, 45, 0.9), rgba(7, 17, 30, 0.95));
+            box-shadow: var(--shadow);
+            padding: 24px;
+            display: grid;
+            grid-template-columns: 1.35fr 0.65fr;
+            gap: 20px;
+            align-items: center;
+        }
+        .hero-decor-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gold);
+            background: rgba(7, 17, 30, 0.45);
+            border: 1px solid rgba(250, 204, 21, 0.35);
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+        .hero-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.25;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+        }
+        .hero-subtitle {
+            font-size: 14px;
+            color: #e2e8f0;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        .btn-hero-primary {
+            background: linear-gradient(135deg, #facc15, #eab308);
+            color: #09131d;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 24px;
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 18px rgba(250, 204, 21, 0.35);
+            transition: 0.25s;
+        }
+        .btn-hero-primary:hover { transform: translateY(-2px); }
+        .btn-hero-secondary {
+            background: rgba(7, 17, 30, 0.55);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 11px 20px;
+            border-radius: 24px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.25s;
+        }
+        .btn-hero-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+        .hero-banner-preview {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(250, 204, 21, 0.35);
+            aspect-ratio: 16/9;
+            background: rgba(0, 0, 0, 0.35);
+        }
+        .hero-banner-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .hero-gift-tag {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(7, 17, 30, 0.8);
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(250, 204, 21, 0.3);
+        }
+
+        /* KHỐI TIẾP TỤC NGHE */
+        .continue-section {
+            max-width: 1200px;
+            margin: 0 auto 22px;
+            padding: 0 20px;
+            display: none;
+        }
+        .continue-box {
+            background: linear-gradient(135deg, var(--bg-surface), var(--bg-surface-2));
+            border: 1px solid rgba(250, 204, 21, 0.35);
+            border-radius: 16px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            box-shadow: var(--shadow);
+            flex-wrap: wrap;
+        }
+        .continue-info { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+        .continue-thumb { width: 54px; height: 54px; border-radius: 12px; object-fit: cover; border: 1px solid rgba(250, 204, 21, 0.4); flex-shrink: 0; }
+        .continue-title { font-size: 15px; font-weight: 800; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .continue-progress { font-size: 12px; color: var(--gold); font-weight: 700; margin-top: 3px; }
+        .btn-continue {
+            background: linear-gradient(135deg, var(--primary), #991b1b);
+            color: #fff;
+            border: 1px solid rgba(250, 204, 21, 0.4);
+            padding: 9px 18px;
+            border-radius: 22px;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+        }
+
+        /* BỘ LỌC AUDIO */
+        .category-scroll {
+            display: flex;
+            gap: 9px;
+            overflow-x: auto;
+            padding: 0 20px 16px;
+            max-width: 1200px;
+            margin: 0 auto;
+            scrollbar-width: none;
+        }
+        .category-scroll::-webkit-scrollbar { display: none; }
+        .cat-pill {
+            flex-shrink: 0;
+            padding: 9px 18px;
+            border-radius: 20px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            color: var(--text-sub);
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        .cat-pill:hover { border-color: var(--gold); color: var(--text-main); }
+        .cat-pill.active {
+            background: linear-gradient(135deg, var(--primary), #991b1b);
+            color: #fff;
+            border-color: rgba(250, 204, 21, 0.5);
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+        }
+
+        /* SECTION & GRID AUDIO CARD */
+        .section-title {
+            max-width: 1200px;
+            margin: 0 auto 14px;
+            padding: 0 20px;
+            font-size: 20px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .section-title-left { display: flex; align-items: center; gap: 9px; }
+        .online-pill {
+            font-size: 12px;
+            font-weight: 700;
+            color: #4ade80;
+            background: rgba(21, 128, 61, 0.22);
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            padding: 4px 11px;
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .light-mode .online-pill { color: #15803d; background: rgba(21, 128, 61, 0.12); }
+
+        .grid-container {
+            max-width: 1200px;
+            margin: 0 auto 34px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--bg-surface);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: 0.25s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow);
+        }
+        .card:hover { transform: translateY(-4px); border-color: rgba(250, 204, 21, 0.55); }
+        .card-thumb-wrap { position: relative; width: 100%; aspect-ratio: 16/9; background: #060d17; }
+        .card-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .badge-hot { position: absolute; top: 10px; left: 10px; background: #dc2626; color: #fff; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 10px; }
+        .badge-ep-count { position: absolute; top: 10px; right: 10px; background: rgba(20, 83, 45, 0.92); color: var(--gold); border: 1px solid rgba(250, 204, 21, 0.4); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 10px; }
+        .badge-date { position: absolute; bottom: 8px; right: 8px; background: rgba(7, 17, 30, 0.82); color: #e2e8f0; font-size: 11px; padding: 3px 8px; border-radius: 8px; }
+
+        .card-info { padding: 14px; display: flex; flex-direction: column; flex-grow: 1; gap: 8px; }
+        .card-genre-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; color: var(--gold); font-weight: 700; }
+        .card-title { font-size: 15px; font-weight: 800; line-height: 1.4; color: var(--text-main); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .card-metrics { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--text-sub); font-weight: 600; }
+        .card-footer-action { margin-top: auto; padding-top: 8px; }
+        .btn-card-play {
+            width: 100%;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.2), rgba(21, 128, 61, 0.28));
+            border: 1px solid rgba(250, 204, 21, 0.35);
+            color: var(--text-main);
+            padding: 8px 12px;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: 0.2s;
+        }
+        .card:hover .btn-card-play {
+            background: linear-gradient(135deg, var(--primary), #991b1b);
+            color: #fff;
+            border-color: var(--gold);
+        }
+
+        /* KHU VỰC THỐNG KÊ THỰC */
+        .stats-section {
+            max-width: 1200px;
+            margin: 0 auto 38px;
+            padding: 0 20px;
+        }
+        .stats-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+        .stats-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .stats-note { font-size: 11px; color: var(--text-sub); }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+        .stat-box {
+            background: var(--bg-surface-2);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px;
+        }
+        .stat-label { font-size: 12px; color: var(--text-sub); font-weight: 700; margin-bottom: 6px; }
+        .stat-value { font-size: 22px; font-weight: 800; color: var(--gold); }
+
+        /* CHI TIẾT AUDIO */
+        #detail-view { display: none; padding-top: 12px; padding-bottom: 50px; }
+        .player-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #060d17;
+            aspect-ratio: 16/9;
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(250, 204, 21, 0.25);
+        }
         .player-wrapper iframe, .player-wrapper video { width: 100%; height: 100%; border: none; display: block; }
 
-        /* CHẾ ĐỘ TOÀN MÀN HÌNH & XOAY NGANG (HOẠT ĐỘNG CẢ TRÊN IPHONE) */
-        .player-wrapper:fullscreen {
-            max-width: none;
-            width: 100%;
-            height: 100%;
-            border-radius: 0;
-        }
+        .player-wrapper:fullscreen { max-width: none; width: 100%; height: 100%; border-radius: 0; }
         .player-wrapper.landscape-mode {
             position: fixed !important;
             top: 50% !important;
@@ -184,9 +601,9 @@
             top: 12px;
             left: 12px;
             z-index: 30;
-            background: rgba(15, 23, 42, 0.8);
+            background: rgba(7, 17, 30, 0.85);
             color: #fff;
-            border: 1px solid rgba(255,255,255,0.35);
+            border: 1px solid rgba(255, 255, 255, 0.35);
             padding: 7px 14px;
             border-radius: 20px;
             font-size: 12px;
@@ -194,195 +611,682 @@
             cursor: pointer;
             align-items: center;
             gap: 6px;
-            backdrop-filter: blur(6px);
         }
-        .player-wrapper.landscape-mode #btn-exit-landscape {
-            display: flex;
-        }
-        
+        .player-wrapper.landscape-mode #btn-exit-landscape { display: flex; }
+
         .detail-info { max-width: 1000px; margin: 20px auto; padding: 0 20px; }
         .detail-title { font-size: 22px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
-        .current-ep-badge { display: none; font-size: 13px; font-weight: 700; background: var(--primary); color: #fff; padding: 4px 12px; border-radius: 20px; }
-        .detail-meta { display: flex; gap: 15px; color: var(--text-sub); font-size: 13px; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;}
+        .current-ep-badge { display: none; font-size: 12px; font-weight: 700; background: var(--primary); color: #fff; padding: 4px 12px; border-radius: 20px; }
+        .detail-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            color: var(--text-sub);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 14px;
+        }
 
-        /* KHUNG DANH SÁCH TẬP PHIM / AUDIO */
-        .episode-section { display: none; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 14px; padding: 16px; margin-bottom: 20px; box-shadow: var(--shadow); }
-        .episode-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
-        .episode-header h3 { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; color: var(--text-main); }
+        /* DANH SÁCH TẬP */
+        .episode-section { display: none; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 14px; padding: 16px; margin-bottom: 18px; box-shadow: var(--shadow); }
+        .episode-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
+        .episode-header h3 { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
         .episode-nav-btns { display: flex; gap: 8px; }
-        .ep-nav-btn { background: var(--bg-body); border: 1px solid var(--border-color); color: var(--text-main); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: 0.2s; }
-        .ep-nav-btn:hover:not(:disabled) { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .ep-nav-btn { background: var(--bg-surface-2); border: 1px solid var(--border-color); color: var(--text-main); padding: 6px 13px; border-radius: 18px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+        .ep-nav-btn:hover:not(:disabled) { background: var(--primary); color: #fff; }
         .ep-nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-        .episode-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; max-height: 230px; overflow-y: auto; padding-right: 4px; }
-        .ep-btn { background: var(--bg-body); border: 1px solid var(--border-color); color: var(--text-main); padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.25s; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .ep-btn:hover { border-color: var(--primary); color: var(--primary); }
-        .ep-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(139, 92, 246, 0.45); }
-        
-        .action-buttons { display: flex; gap: 10px; margin-bottom: 20px; overflow-x: auto; scrollbar-width: none; }
-        .action-btn { background: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-main); padding: 10px 20px; border-radius: 30px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; white-space: nowrap; transition: 0.3s; }
-        .action-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
-        .action-btn.active { color: #ef4444; border-color: #ef4444; }
-        .action-btn.rotate-btn { border-color: var(--primary); color: var(--primary); }
-        .action-btn.rotate-btn:hover { background: var(--primary); color: #fff; }
+        .episode-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 9px; max-height: 220px; overflow-y: auto; }
+        .ep-btn { background: var(--bg-surface-2); border: 1px solid var(--border-color); color: var(--text-main); padding: 9px 11px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .ep-btn.active { background: linear-gradient(135deg, var(--primary), #991b1b); border-color: var(--gold); color: #fff; }
 
-        .detail-desc { font-size: 15px; line-height: 1.6; color: var(--text-sub); background: var(--bg-surface); padding: 15px; border-radius: 12px; border: 1px solid var(--border-color);}
+        .action-buttons { display: flex; gap: 10px; margin-bottom: 18px; overflow-x: auto; scrollbar-width: none; }
+        .action-buttons::-webkit-scrollbar { display: none; }
+        .action-btn {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 10px 18px;
+            border-radius: 26px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            transition: 0.25s;
+        }
+        .action-btn.play-main-btn { background: linear-gradient(135deg, var(--primary), #991b1b); color: #fff; border-color: rgba(250, 204, 21, 0.45); }
+        .action-btn.active { color: #f87171; border-color: #ef4444; }
+        .action-btn.rotate-btn { border-color: rgba(250, 204, 21, 0.45); color: var(--gold); }
 
-        /* KHU VỰC BÌNH LUẬN */
-        .comment-section { margin-top: 30px; border-top: 1px solid var(--border-color); padding-top: 20px; }
-        .comment-title { font-size: 18px; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
-        
-        .require-login-box { text-align: center; padding: 25px; background: var(--bg-surface); border-radius: 12px; border: 1px dashed var(--border-color); }
-        .require-login-box p { color: var(--text-sub); margin-bottom: 15px; }
-        .btn-login { background: var(--primary); color: #fff; border: none; padding: 10px 25px; border-radius: 20px; font-weight: bold; cursor: pointer; transition: 0.3s; }
-        
-        .comment-input-box { display: none; background: var(--bg-surface); padding: 15px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 20px; }
-        .comment-input-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-weight: bold; font-size: 14px; }
-        .comment-input-header img { width: 30px; height: 30px; border-radius: 50%; }
-        .comment-textarea { width: 100%; background: var(--bg-body); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 8px; padding: 12px; font-size: 14px; resize: none; min-height: 80px; outline: none; margin-bottom: 10px; }
-        .btn-submit-comment { background: var(--primary); color: #fff; border: none; padding: 8px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; float: right; }
+        .detail-desc {
+            font-size: 14px;
+            line-height: 1.65;
+            color: var(--text-sub);
+            background: var(--bg-surface);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 24px;
+        }
 
-        .comment-list { display: flex; flex-direction: column; gap: 15px; }
-        .comment-item { display: flex; gap: 12px; background: var(--bg-surface); padding: 15px; border-radius: 12px; border: 1px solid var(--border-color); }
-        .comment-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+        .related-section { margin-top: 24px; }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 12px; }
+
+        /* BÌNH LUẬN NOEL */
+        .comment-section { margin-top: 28px; border-top: 1px solid var(--border-color); padding-top: 20px; }
+        .comment-title { font-size: 18px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+        .require-login-box { text-align: center; padding: 22px; background: var(--bg-surface); border-radius: 12px; border: 1px dashed rgba(250, 204, 21, 0.35); }
+        .require-login-box p { color: var(--text-sub); margin-bottom: 14px; font-size: 14px; }
+        .btn-login { background: linear-gradient(135deg, var(--primary), #991b1b); color: #fff; border: none; padding: 10px 24px; border-radius: 20px; font-weight: 700; cursor: pointer; }
+        .comment-input-box { display: none; background: var(--bg-surface); padding: 15px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 18px; }
+        .comment-input-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-weight: 700; font-size: 14px; }
+        .comment-input-header img { width: 28px; height: 28px; border-radius: 50%; }
+        .comment-textarea { width: 100%; background: var(--bg-body); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 10px; padding: 11px; font-size: 14px; resize: none; min-height: 76px; outline: none; margin-bottom: 10px; }
+        .comment-textarea:focus { border-color: var(--gold); }
+        .btn-submit-comment { background: linear-gradient(135deg, var(--primary), #991b1b); color: #fff; border: none; padding: 8px 18px; border-radius: 9px; font-weight: 700; cursor: pointer; float: right; }
+        .comment-list { display: flex; flex-direction: column; gap: 12px; }
+        .comment-item { display: flex; gap: 12px; background: var(--bg-surface); padding: 14px; border-radius: 12px; border: 1px solid var(--border-color); }
+        .comment-avatar { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
         .comment-content { flex-grow: 1; }
-        .comment-user { font-weight: bold; font-size: 14px; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
-        .comment-date { font-size: 11px; color: var(--text-sub); font-weight: normal; }
-        .comment-text { font-size: 14px; color: var(--text-sub); line-height: 1.5; word-break: break-word; }
+        .comment-user { font-weight: 700; font-size: 13px; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .comment-date { font-size: 11px; color: var(--text-sub); font-weight: 500; }
+        .comment-text { font-size: 14px; color: var(--text-sub); line-height: 1.5; word-break: break-word; margin-bottom: 8px; }
+        .btn-like-comment {
+            background: var(--bg-surface-2);
+            border: 1px solid var(--border-color);
+            color: var(--text-sub);
+            padding: 4px 10px;
+            border-radius: 14px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-like-comment.liked { color: #f87171; border-color: rgba(239, 68, 68, 0.5); }
 
-        /* MODAL ĐĂNG NHẬP */
-        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 99999; justify-content: center; align-items: center; backdrop-filter: blur(5px); padding: 20px;}
-        .modal-box { background: var(--bg-surface); width: 100%; max-width: 400px; padding: 30px; border-radius: 20px; border: 1px solid var(--border-color); text-align: center; position: relative; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
-        .modal-close { position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 24px; color: var(--text-sub); cursor: pointer; }
-        .modal-title { font-size: 22px; font-weight: bold; margin-bottom: 25px; color: var(--text-main); }
-        .modal-input { width: 100%; padding: 12px 15px; margin-bottom: 15px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-body); color: var(--text-main); font-size: 15px; outline: none; }
-        .modal-btn { width: 100%; background: var(--primary); color: #fff; padding: 12px; border-radius: 10px; font-weight: bold; font-size: 16px; border: none; cursor: pointer; margin-bottom: 15px; }
+        /* AUDIO PLAYER CỐ ĐỊNH PHÍA DƯỚI */
+        #mini-player {
+            display: none;
+            position: fixed;
+            bottom: 66px;
+            left: 12px;
+            right: 12px;
+            max-width: 1160px;
+            margin: 0 auto;
+            background: var(--bg-surface);
+            border: 1px solid rgba(250, 204, 21, 0.45);
+            border-radius: 18px;
+            padding: 12px 15px;
+            z-index: 1500;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(12px);
+            overflow: hidden;
+        }
+        #mini-player.expanded {
+            bottom: 70px;
+            padding: 18px;
+            border-color: var(--gold);
+        }
+        .player-snow-sparkles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            display: none;
+        }
+        #mini-player.is-playing .player-snow-sparkles { display: block; }
+        .sparkle-flake {
+            position: absolute;
+            font-size: 12px;
+            color: var(--gold);
+            animation: twinkle 2.2s infinite ease-in-out;
+        }
+        .mini-main-row { display: flex; align-items: center; gap: 12px; position: relative; z-index: 2; }
+        .mini-thumb { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); flex-shrink: 0; }
+        #mini-player.expanded .mini-thumb { width: 64px; height: 64px; }
+        .mini-thumb.spinning { animation: spin 9s linear infinite; }
+        .mini-body { flex: 1; min-width: 0; }
+        .mini-title { font-size: 14px; font-weight: 800; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .mini-sub { font-size: 11px; color: var(--gold); font-weight: 700; margin-top: 2px; }
+
+        .mini-progress-wrap { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 11px; color: var(--text-sub); font-weight: 600; position: relative; z-index: 2; }
+        .mini-seek { flex: 1; accent-color: var(--primary); cursor: pointer; height: 5px; }
+
+        .mini-extra-controls {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-color);
+            font-size: 12px;
+            position: relative;
+            z-index: 2;
+        }
+        #mini-player.expanded .mini-extra-controls { display: flex; }
+        .mini-control-group { display: flex; align-items: center; gap: 6px; color: var(--text-sub); font-weight: 700; }
+        .mini-select {
+            background: var(--bg-surface-2);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 4px 8px;
+            font-size: 12px;
+            font-weight: 700;
+            outline: none;
+        }
+        .mini-vol { width: 82px; accent-color: var(--gold); cursor: pointer; }
+
+        .mini-btns { display: flex; align-items: center; gap: 6px; position: relative; z-index: 2; }
+        .mini-icon-btn {
+            background: var(--bg-surface-2);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+        .mini-icon-btn.primary-play {
+            background: linear-gradient(135deg, var(--primary), #991b1b);
+            color: #fff;
+            border-color: var(--gold);
+            width: 38px;
+            height: 38px;
+        }
+
+        /* POPUP CHÀO MỪNG NOEL & MODAL */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 10, 18, 0.84);
+            z-index: 99999;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(6px);
+            padding: 20px;
+            animation: fadeInModal 0.25s ease;
+        }
+        @keyframes fadeInModal {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-box {
+            background: linear-gradient(160deg, var(--bg-surface), #0a1b2a);
+            width: 100%;
+            max-width: 430px;
+            padding: 28px 24px;
+            border-radius: 22px;
+            border: 1px solid rgba(250, 204, 21, 0.35);
+            text-align: center;
+            position: relative;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+        }
+        .light-mode .modal-box { background: linear-gradient(160deg, #ffffff, #f0f7fa); }
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: var(--bg-surface-2);
+            border: 1px solid var(--border-color);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 16px;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+        .modal-title { font-size: 20px; font-weight: 800; margin-bottom: 12px; color: var(--text-main); }
+        .noel-welcome-quote {
+            background: var(--bg-surface-2);
+            border: 1px solid rgba(250, 204, 21, 0.25);
+            border-radius: 14px;
+            padding: 14px;
+            font-size: 13px;
+            line-height: 1.65;
+            color: var(--text-sub);
+            margin-bottom: 18px;
+            text-align: left;
+        }
+        .modal-input {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-body);
+            color: var(--text-main);
+            font-size: 14px;
+            outline: none;
+        }
+        .modal-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), #991b1b);
+            color: #fff;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 14px;
+            border: 1px solid rgba(250, 204, 21, 0.35);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .share-options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .share-option-btn {
+            background: var(--bg-surface-2);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 11px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+        .share-option-btn:hover { border-color: var(--gold); color: var(--gold); }
 
         /* BOTTOM NAVIGATION */
-        .bottom-nav { display: none; position: fixed; bottom: 0; width: 100%; background: var(--bg-header); backdrop-filter: blur(10px); border-top: 1px solid var(--border-color); z-index: 1000; padding: 10px 0; justify-content: space-around; }
-        .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--text-sub); font-size: 11px; gap: 4px; cursor: pointer; transition: 0.3s;}
-        .nav-item i { font-size: 20px; }
-        .nav-item.active { color: var(--primary); }
-        @media (max-width: 768px) { .bottom-nav { display: flex; } }
+        .bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: var(--bg-header);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 8px 4px;
+            justify-content: space-around;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-sub);
+            font-size: 10px;
+            font-weight: 700;
+            gap: 3px;
+            cursor: pointer;
+        }
+        .nav-item i { font-size: 17px; }
+        .nav-item.active { color: var(--gold); }
 
-        footer { background: var(--bg-surface); backdrop-filter: blur(8px); border-top: 1px solid var(--border-color); padding: 40px 20px 90px; text-align: center; color: var(--text-sub); }
-        .social-links { display: flex; justify-content: center; gap: 15px; margin: 20px 0; }
-        .social-links a { width: 40px; height: 40px; border-radius: 50%; background: var(--border-color); display: flex; align-items: center; justify-content: center; color: var(--text-main); transition: 0.3s; }
+        /* FOOTER */
+        footer {
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border-color);
+            padding: 36px 20px 110px;
+            text-align: center;
+            color: var(--text-sub);
+        }
+        .footer-logo { font-size: 20px; font-weight: 800; color: var(--text-main); margin-bottom: 6px; }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 16px 0;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .footer-links a:hover, .footer-links button:hover { color: var(--gold); }
+        .footer-link-btn { background: none; border: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
 
-        #btn-back-top { position: fixed; bottom: 80px; right: 20px; background: var(--primary); color: #fff; width: 40px; height: 40px; border-radius: 50%; border: none; font-size: 18px; cursor: pointer; box-shadow: var(--shadow); z-index: 999; opacity: 0; pointer-events: none; transition: 0.3s; display: flex; align-items: center; justify-content: center;}
+        #btn-back-top {
+            position: fixed;
+            bottom: 130px;
+            right: 18px;
+            background: linear-gradient(135deg, var(--primary), #991b1b);
+            color: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(250, 204, 21, 0.4);
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
         #btn-back-top.show { opacity: 1; pointer-events: auto; }
 
-        .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: #10b981; color: #fff; padding: 12px 25px; border-radius: 30px; font-weight: bold; transition: 0.4s; z-index: 2000; box-shadow: var(--shadow); opacity: 0; }
+        .toast {
+            position: fixed;
+            top: 26px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: #15803d;
+            color: #fff;
+            border: 1px solid rgba(250, 204, 21, 0.4);
+            padding: 11px 22px;
+            border-radius: 26px;
+            font-weight: 700;
+            font-size: 13px;
+            transition: 0.35s;
+            z-index: 200000;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            white-space: nowrap;
+        }
         .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        @media (max-width: 900px) {
+            .hero-card { grid-template-columns: 1fr; padding: 20px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .desktop-nav { display: none; }
+            .bottom-nav { display: flex; }
+            .grid-container { grid-template-columns: repeat(2, 1fr); gap: 13px; padding: 0 14px; }
+            .card-info { padding: 11px; }
+            .card-title { font-size: 13px; }
+            .hero-title { font-size: 22px; }
+            #mini-player { bottom: 62px; }
+        }
     </style>
 </head>
 <body>
 
-    <!-- HIỆU ỨNG TUYẾT RƠI CHỦ ĐỀ GIÁNG SINH -->
-    <div class="christmas-bg-effects" aria-hidden="true">
-        <div class="snowflake" style="left: 5%; font-size: 14px; animation-duration: 12s; animation-delay: 0s;">❄</div>
-        <div class="snowflake" style="left: 15%; font-size: 18px; animation-duration: 16s; animation-delay: 2s;">❅</div>
-        <div class="snowflake" style="left: 25%; font-size: 12px; animation-duration: 11s; animation-delay: 4s;">❆</div>
-        <div class="snowflake" style="left: 35%; font-size: 16px; animation-duration: 15s; animation-delay: 1s;">❄</div>
-        <div class="snowflake" style="left: 48%; font-size: 13px; animation-duration: 13s; animation-delay: 5s;">❅</div>
-        <div class="snowflake" style="left: 60%; font-size: 19px; animation-duration: 17s; animation-delay: 3s;">❄</div>
-        <div class="snowflake" style="left: 72%; font-size: 12px; animation-duration: 10s; animation-delay: 6s;">❆</div>
-        <div class="snowflake" style="left: 83%; font-size: 16px; animation-duration: 14s; animation-delay: 2.5s;">❄</div>
-        <div class="snowflake" style="left: 92%; font-size: 14px; animation-duration: 13s; animation-delay: 0.5s;">❅</div>
+    <!-- DẢI ĐÈN NOEL -->
+    <div class="christmas-lights" aria-hidden="true">
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
     </div>
 
+    <!-- LAYER TUYẾT RƠI NHẸ -->
+    <div id="snow-layer" aria-hidden="true"></div>
+
+    <!-- MÀN HÌNH CHỜ TẢI DỮ LIỆU -->
     <div id="global-loader">
         <div class="spinner"></div>
-        <h3 style="color: var(--primary);">Đang đồng bộ dữ liệu...</h3>
+        <h3 style="color: var(--gold); font-size: 16px;">🎄 Đang tải kho Audio Noel...</h3>
+    </div>
+
+    <!-- POPUP CHÀO MỪNG NOEL (CHỈ HIỆN 1 LẦN / PHIÊN) -->
+    <div id="noel-welcome-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="noel-welcome-title">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeNoelWelcome()" aria-label="Đóng thông báo"><i class="fa-solid fa-xmark"></i></button>
+            <div style="font-size: 42px; margin-bottom: 10px;">🎄✨🎁</div>
+            <h2 id="noel-welcome-title" class="modal-title">🎄 CHÀO MỪNG BẠN ĐẾN VỚI KAI TỒ REVIEW 🎄</h2>
+            <div class="noel-welcome-quote">
+                <p style="margin-bottom: 8px;">❄️ Chúc bạn có những phút giây thư giãn cùng kho Audio của Kai Tồ Review!</p>
+                <p style="margin-bottom: 8px;">🎧 Hãy chọn một câu chuyện, đeo tai nghe và tận hưởng nhé.</p>
+                <p>🎁 Chúc bạn một mùa Giáng Sinh vui vẻ!</p>
+            </div>
+            <button class="modal-btn" onclick="closeNoelWelcome()">🎧 BẮT ĐẦU NGHE</button>
+        </div>
     </div>
 
     <!-- POPUP CẢNH BÁO TIKTOK BROWSER -->
-    <div id="tiktok-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.95); z-index:99999; color:#fff; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px;">
-        <i class="fa-brands fa-tiktok" style="font-size:60px; margin-bottom:20px; color:#ff0050; animation: pulse 2s infinite;"></i>
-        <h2 style="margin-bottom:15px;">Mở Bằng Trình Duyệt Ngoài</h2>
-        <p style="font-size:15px; margin-bottom:30px; color:#ccc; line-height: 1.6; max-width: 400px;">
-            Bạn đang mở web trong ứng dụng TikTok. Để nghe audio nền và chuyển tab mượt mà, vui lòng nhấn vào dấu <b style="color:var(--accent);">...</b> (hoặc biểu tượng chia sẻ) ở góc phải màn hình và chọn <b style="color:var(--accent);">Mở bằng trình duyệt</b>.
+    <div id="tiktok-overlay" style="display:none; position:fixed; inset:0; background:rgba(4,10,18,0.96); z-index:99999; color:#fff; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px;">
+        <i class="fa-brands fa-tiktok" style="font-size:56px; margin-bottom:18px; color:#ff0050; animation: pulse 2s infinite;"></i>
+        <h2 style="margin-bottom:12px;">Mở Bằng Trình Duyệt Ngoài</h2>
+        <p style="font-size:14px; margin-bottom:24px; color:#cbd5e1; line-height: 1.6; max-width: 400px;">
+            Bạn đang mở web trong ứng dụng TikTok. Để nghe Audio ổn định hơn, hãy bấm dấu <b style="color:var(--gold);">...</b> ở góc màn hình và chọn <b style="color:var(--gold);">Mở bằng trình duyệt</b>.
         </p>
-        <button onclick="document.getElementById('tiktok-overlay').style.display='none'" style="padding:12px 30px; border-radius:30px; background:var(--primary); color:#fff; border:none; font-weight:bold; font-size: 16px; cursor:pointer;">Tôi Đã Hiểu</button>
+        <button onclick="document.getElementById('tiktok-overlay').style.display='none'" style="padding:11px 28px; border-radius:26px; background:var(--primary); color:#fff; border:none; font-weight:800; font-size: 14px; cursor:pointer;">Tôi Đã Hiểu</button>
     </div>
 
-    <!-- OVERLAY ÉP CLICK QUẢNG CÁO (CHẠY MỖI 10 PHÚT ĐANG XEM) -->
-    <div id="force-ad-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.95); z-index:999999; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px; backdrop-filter:blur(10px);">
-        <i class="fa-solid fa-rectangle-ad" style="font-size:60px; color:var(--primary); margin-bottom:20px; animation: pulse 2s infinite;"></i>
-        <h2 style="color:#fff; margin-bottom:15px;">Thời gian ủng hộ Admin!</h2>
-        <p style="color:#ccc; margin-bottom:30px; font-size:15px; max-width: 400px; line-height: 1.6;">Bạn đã trải nghiệm được 10 phút. Vui lòng bấm vào nút bên dưới để xem 1 quảng cáo ngắn, sau đó bạn sẽ được tự động tiếp tục nội dung.</p>
-        <button onclick="executeForceAd()" style="padding:15px 40px; border-radius:30px; background:var(--primary); color:#fff; font-weight:bold; border:none; font-size:16px; cursor:pointer; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.5);">Xem Quảng Cáo & Tiếp Tục</button>
+    <!-- OVERLAY ÉP CLICK QUẢNG CÁO MỖI 10 PHÚT -->
+    <div id="force-ad-overlay" style="display:none; position:fixed; inset:0; background:rgba(4,10,18,0.95); z-index:999999; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px; backdrop-filter:blur(8px);">
+        <i class="fa-solid fa-gift" style="font-size:56px; color:var(--gold); margin-bottom:16px; animation: pulse 2s infinite;"></i>
+        <h2 style="color:#fff; margin-bottom:12px;">🎄 Mùa Giáng Sinh Ủng Hộ Kai Tồ Review</h2>
+        <p style="color:#cbd5e1; margin-bottom:24px; font-size:14px; max-width: 400px; line-height: 1.6;">Bạn đã nghe được 10 phút. Nhấn nút bên dưới để mở quảng cáo hỗ trợ kênh rồi tiếp tục nghe câu chuyện của bạn.</p>
+        <button onclick="executeForceAd()" style="padding:14px 34px; border-radius:28px; background:linear-gradient(135deg, var(--primary), #991b1b); color:#fff; font-weight:800; border:1px solid rgba(250,204,21,0.45); font-size:15px; cursor:pointer;">▶ Xem Quảng Cáo & Tiếp Tục</button>
     </div>
 
     <!-- MODAL ĐĂNG NHẬP -->
     <div id="auth-modal" class="modal-overlay">
         <div class="modal-box">
             <button class="modal-close" onclick="closeAuthModal()"><i class="fa-solid fa-xmark"></i></button>
-            <i class="fa-solid fa-circle-user" style="font-size: 50px; color: var(--primary); margin-bottom: 15px;"></i>
-            <h2 class="modal-title">Tạo Tài Khoản</h2>
-            <p style="color: var(--text-sub); font-size: 13px; margin-bottom: 20px;">Nhập tên hiển thị của bạn để tham gia bình luận.</p>
+            <div style="font-size: 42px; margin-bottom: 10px;">☃️</div>
+            <h2 class="modal-title">Đăng Nhập Nghe Audio</h2>
+            <p style="color: var(--text-sub); font-size: 13px; margin-bottom: 16px;">Nhập tên hiển thị để lưu hồ sơ và bình luận cùng cộng đồng.</p>
             <input type="text" id="auth-username" class="modal-input" placeholder="Tên hiển thị (VD: Tuấn Kiệt)">
-            <button class="modal-btn" onclick="processLogin()">Đăng Nhập / Đăng Ký</button>
+            <button class="modal-btn" onclick="processLogin()"><i class="fa-solid fa-right-to-bracket"></i> Xác Nhận Đăng Nhập</button>
         </div>
     </div>
 
-    <!-- TRÌNH PHÁT AUDIO MINI -->
-    <div id="mini-player" style="display:none; position:fixed; bottom:75px; left:10px; right:10px; background:var(--bg-surface); border:1px solid var(--primary); border-radius:15px; padding:10px 15px; z-index:1500; box-shadow: 0 5px 20px rgba(0,0,0,0.6); align-items:center; gap:12px; transition:0.3s; backdrop-filter: blur(10px);">
-        <img id="mini-thumb" src="" style="width:45px; height:45px; border-radius:50%; object-fit:cover; animation: spin 5s linear infinite;">
-        <div style="flex-grow:1; overflow:hidden;">
-            <div id="mini-title" style="font-size:14px; font-weight:800; color:var(--primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Đang phát audio...</div>
-            <audio id="global-audio" controls autoplay style="width:100%; height:30px; margin-top:5px; outline: none;"></audio>
+    <!-- MODAL CHIA SẺ -->
+    <div id="share-modal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeShareModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div style="font-size: 36px; margin-bottom: 8px;">🎁📤</div>
+            <h2 class="modal-title">Chia Sẻ Audio</h2>
+            <p id="share-item-title" style="color: var(--gold); font-size: 13px; font-weight: 700; margin-bottom: 12px;"></p>
+            <div class="share-options-grid">
+                <button class="share-option-btn" onclick="shareToPlatform('facebook')"><i class="fa-brands fa-facebook" style="color:#60a5fa;"></i> Facebook</button>
+                <button class="share-option-btn" onclick="shareToPlatform('messenger')"><i class="fa-brands fa-facebook-messenger" style="color:#38bdf8;"></i> Messenger</button>
+                <button class="share-option-btn" onclick="shareToPlatform('zalo')"><i class="fa-solid fa-comment-dots" style="color:#4ade80;"></i> Zalo</button>
+                <button class="share-option-btn" onclick="copyLink(); closeShareModal();"><i class="fa-solid fa-link" style="color:var(--gold);"></i> Sao chép link</button>
+            </div>
         </div>
-        <button onclick="closeMiniPlayer()" style="background:none; border:none; color:var(--text-sub); font-size:22px; cursor:pointer; padding:5px;"><i class="fa-solid fa-circle-xmark"></i></button>
     </div>
 
-    <header>
+    <!-- MODAL THÔNG TIN FOOTER -->
+    <div id="info-modal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="modal-close" onclick="document.getElementById('info-modal').style.display='none'"><i class="fa-solid fa-xmark"></i></button>
+            <h2 id="info-modal-title" class="modal-title">Thông tin</h2>
+            <div id="info-modal-body" class="noel-welcome-quote"></div>
+            <button class="modal-btn" onclick="document.getElementById('info-modal').style.display='none'">Đóng</button>
+        </div>
+    </div>
+
+    <!-- AUDIO PLAYER CỐ ĐỊNH PHÍA DƯỚI -->
+    <div id="mini-player" role="region" aria-label="Trình phát Audio Kai Tồ Review">
+        <div class="player-snow-sparkles" aria-hidden="true">
+            <span class="sparkle-flake" style="left:8%; top:14%; animation-delay:0s;">❄️</span>
+            <span class="sparkle-flake" style="left:28%; top:65%; animation-delay:0.6s;">✨</span>
+            <span class="sparkle-flake" style="left:62%; top:20%; animation-delay:1.1s;">❄️</span>
+            <span class="sparkle-flake" style="left:86%; top:58%; animation-delay:1.6s;">✨</span>
+        </div>
+
+        <div class="mini-main-row">
+            <img id="mini-thumb" class="mini-thumb" src="" alt="Ảnh bìa Audio">
+            <div class="mini-body">
+                <div id="mini-title" class="mini-title">Đang chọn Audio...</div>
+                <div id="mini-sub" class="mini-sub">🎄 Kai Tồ Review Audio</div>
+            </div>
+            <div class="mini-btns">
+                <button class="mini-icon-btn" onclick="playAdjacentAudio(-1)" title="Audio/Tập trước"><i class="fa-solid fa-backward-step"></i></button>
+                <button id="mini-play-toggle" class="mini-icon-btn primary-play" onclick="toggleGlobalAudioPlay()" title="Phát / Tạm dừng"><i id="mini-play-icon" class="fa-solid fa-play"></i></button>
+                <button class="mini-icon-btn" onclick="playAdjacentAudio(1)" title="Audio/Tập sau"><i class="fa-solid fa-forward-step"></i></button>
+                <button class="mini-icon-btn" onclick="toggleExpandMiniPlayer()" title="Mở rộng điều khiển"><i id="mini-expand-icon" class="fa-solid fa-up-right-and-down-left-from-center"></i></button>
+                <button class="mini-icon-btn" onclick="closeMiniPlayer()" title="Đóng trình phát"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+
+        <div class="mini-progress-wrap">
+            <span id="audio-current-time">00:00</span>
+            <input type="range" id="audio-seek-bar" class="mini-seek" min="0" max="100" value="0" step="0.1" oninput="seekGlobalAudio(this.value)">
+            <span id="audio-total-time">00:00</span>
+        </div>
+
+        <div class="mini-extra-controls">
+            <div class="mini-control-group">
+                <span><i class="fa-solid fa-gauge-high"></i> Tốc độ:</span>
+                <select id="audio-rate-select" class="mini-select" onchange="changeAudioRate(this.value)">
+                    <option value="0.85">0.85x</option>
+                    <option value="1" selected>1.0x</option>
+                    <option value="1.15">1.15x</option>
+                    <option value="1.25">1.25x</option>
+                    <option value="1.5">1.5x</option>
+                </select>
+            </div>
+            <div class="mini-control-group">
+                <span><i class="fa-solid fa-volume-high"></i> Âm lượng:</span>
+                <input type="range" id="audio-vol-bar" class="mini-vol" min="0" max="1" step="0.05" value="1" oninput="changeAudioVolume(this.value)">
+            </div>
+        </div>
+
+        <audio id="global-audio" preload="metadata" playsinline></audio>
+    </div>
+
+    <!-- HEADER -->
+    <header id="main-header">
         <div class="header-container">
-            <a href="#" class="logo" onclick="goHome()">👑 Kai Tồ <span>Review</span></a>
-            <div class="header-actions">
-                <button class="icon-btn" onclick="toggleTheme()" title="Sáng/Tối"><i class="fa-solid fa-moon" id="theme-icon"></i></button>
-                <div id="header-user-btn" class="user-profile-btn" onclick="openAuthModal()">
-                    <i class="fa-solid fa-user"></i> Đăng nhập
+            <div class="header-top">
+                <div class="brand-wrap">
+                    <a href="#" class="logo" onclick="goHome()">🎄 Kai Tồ <span>Review</span></a>
+                    <div class="brand-tagline">🎧 AUDIO TRUYỆN – NGHE MỖI NGÀY</div>
+                </div>
+
+                <div class="header-actions">
+                    <button id="btn-effect-toggle" class="icon-btn effect-toggle-btn" onclick="toggleSnowEffects()" title="Bật / Tắt hiệu ứng tuyết & đèn Noel">
+                        <i class="fa-solid fa-snowflake"></i> <span id="effect-label" style="font-size:12px; font-weight:700;">Tắt hiệu ứng</span>
+                    </button>
+                    <button class="icon-btn" onclick="toggleTheme()" title="Sáng/Tối"><i class="fa-solid fa-moon" id="theme-icon"></i></button>
+                    <div id="header-user-btn" class="user-profile-btn" onclick="openAuthModal()">
+                        ☃️ Đăng nhập
+                    </div>
                 </div>
             </div>
+
+            <nav class="desktop-nav" aria-label="Menu chính">
+                <button class="top-nav-link active" id="top-home" onclick="goHome()"><i class="fa-solid fa-house"></i> Trang chủ</button>
+                <button class="top-nav-link" id="top-audio" onclick="jumpToSection('all-audio-section', 'Tất cả')"><i class="fa-solid fa-headphones"></i> Audio</button>
+                <button class="top-nav-link" id="top-hot" onclick="jumpToSection('hot-section', 'Hot')"><i class="fa-solid fa-fire"></i> Hot</button>
+                <button class="top-nav-link" id="top-new" onclick="jumpToSection('all-audio-section', 'Mới cập nhật')"><i class="fa-solid fa-bolt"></i> Mới cập nhật</button>
+                <button class="top-nav-link" id="top-fav" onclick="showListView('favorites')"><i class="fa-solid fa-heart"></i> Yêu thích</button>
+                <button class="top-nav-link" id="top-search" onclick="focusSearch()"><i class="fa-solid fa-magnifying-glass"></i> Tìm kiếm</button>
+            </nav>
         </div>
     </header>
 
+    <!-- TRANG CHỦ AUDIO -->
     <div id="main-view">
+        <!-- TÌM KIẾM -->
         <div class="search-bar-container">
             <div class="search-input-wrapper">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" class="search-input" id="searchBox" placeholder="Tìm kiếm truyện, audio, video..." oninput="handleSearch()">
+                <input type="text" class="search-input" id="searchBox" placeholder="🔎 Tìm kiếm Audio, tên truyện, nhân vật..." oninput="handleSearch()">
             </div>
         </div>
 
-        <section class="banner">
-            <div class="banner-inner">
-                <img src="https://i.postimg.cc/HsYgqr8W/1FAB0943-6555-42CB-8034-1CFC44E8C379.png" class="banner-img-main">
-                <div class="btn-explore" onclick="document.getElementById('hot-section').scrollIntoView({behavior:'smooth'})">
-                    <i class="fa-solid fa-play"></i> Khám Phá Ngay
+        <!-- HERO AUDIO -->
+        <section class="hero-section">
+            <div class="hero-card">
+                <div>
+                    <div class="hero-decor-row">🎄 ⭐ Giáng Sinh Ấm Áp Cùng Kai Tồ Review ❄️</div>
+                    <h1 class="hero-title">🎧 KHO AUDIO KAI TỒ REVIEW</h1>
+                    <p class="hero-subtitle">Những câu chuyện hay – nghe mọi lúc, mọi nơi.</p>
+                    <div class="hero-actions">
+                        <button class="btn-hero-primary" onclick="playFeaturedAudio()"><i class="fa-solid fa-play"></i> NGHE NGAY</button>
+                        <button class="btn-hero-secondary" onclick="jumpToSection('hot-section', 'Hot')"><i class="fa-solid fa-fire" style="color:#f87171;"></i> AUDIO HOT</button>
+                    </div>
+                </div>
+                <div class="hero-banner-preview">
+                    <img src="https://i.postimg.cc/HsYgqr8W/1FAB0943-6555-42CB-8034-1CFC44E8C379.png" alt="Banner Kai Tồ Review Audio">
+                    <span class="hero-gift-tag">🎁 Chuyên Audio Truyện</span>
                 </div>
             </div>
         </section>
 
-        <div class="category-scroll">
-            <button class="cat-pill active" onclick="filterCategory('Tất cả', this)">🔥 Tất Cả</button>
-            <button class="cat-pill" onclick="filterCategory('Truyện', this)">📖 Truyện Tranh</button>
-            <button class="cat-pill" onclick="filterCategory('Audio', this)">🎧 Audio</button>
-            <button class="cat-pill" onclick="filterCategory('Video', this)">🎬 Video</button>
+        <!-- TIẾP TỤC NGHE -->
+        <section id="continue-listening-section" class="continue-section">
+            <div class="continue-box">
+                <div class="continue-info">
+                    <img id="continue-thumb" class="continue-thumb" src="" alt="Ảnh Audio đang nghe">
+                    <div style="min-width:0;">
+                        <div style="font-size:11px; font-weight:800; color:var(--text-sub);">🎧 TIẾP TỤC NGHE</div>
+                        <div id="continue-title" class="continue-title">Bạn đang nghe: ...</div>
+                        <div id="continue-time" class="continue-progress">Đã nghe 00:00 / 00:00</div>
+                    </div>
+                </div>
+                <button class="btn-continue" onclick="resumeLastListening()"><i class="fa-solid fa-play"></i> Tiếp tục nghe</button>
+            </div>
+        </section>
+
+        <!-- BỘ LỌC AUDIO -->
+        <div class="category-scroll" role="tablist" aria-label="Bộ lọc Audio">
+            <button class="cat-pill active" onclick="filterCategory('Tất cả', this)">🔥 Tất cả</button>
+            <button class="cat-pill" onclick="filterCategory('Hot', this)">🔥 Hot</button>
+            <button class="cat-pill" onclick="filterCategory('Mới cập nhật', this)">🆕 Mới cập nhật</button>
+            <button class="cat-pill" onclick="filterCategory('Được yêu thích', this)">❤️ Được yêu thích</button>
+            <button class="cat-pill" onclick="filterCategory('Audio dài', this)">🎧 Audio dài</button>
+            <button class="cat-pill" onclick="filterCategory('Audio ngắn', this)">⚡ Audio ngắn</button>
         </div>
 
+        <!-- AUDIO HOT -->
         <div id="hot-section">
-            <h2 class="section-title"><i class="fa-solid fa-fire" style="color:#ef4444;"></i> Nổi Bật / Hot</h2>
+            <h2 class="section-title">
+                <span class="section-title-left"><i class="fa-solid fa-fire" style="color:#ef4444;"></i> Audio Hot</span>
+                <span id="online-badge-hot" class="online-pill">🟢 Đang ước tính hoạt động...</span>
+            </h2>
             <div class="grid-container" id="grid-hot"></div>
         </div>
 
-        <div>
-            <h2 class="section-title"><i class="fa-solid fa-bolt" style="color:var(--primary);"></i> Mới Cập Nhật</h2>
+        <!-- DANH SÁCH AUDIO -->
+        <div id="all-audio-section">
+            <h2 class="section-title">
+                <span class="section-title-left"><i class="fa-solid fa-headphones" style="color:var(--gold);"></i> Danh Sách Audio</span>
+                <span id="online-badge-all" class="online-pill">🟢 0 đang nghe Audio</span>
+            </h2>
             <div class="grid-container" id="grid-new"></div>
         </div>
+
+        <!-- THỐNG KÊ THỰC -->
+        <section id="stats-section" class="stats-section">
+            <div class="stats-card">
+                <div class="stats-header">
+                    <h2 style="font-size: 19px; font-weight: 800; display:flex; align-items:center; gap:8px;">📊 KAI TỒ REVIEW</h2>
+                    <span id="stats-source-note" class="stats-note">Số liệu thực tế (0 nếu chưa có dữ liệu máy chủ)</span>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-label">🎧 Audio</div>
+                        <div id="stat-audio-count" class="stat-value">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">👁 Lượt nghe</div>
+                        <div id="stat-listen-count" class="stat-value">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">👥 Người truy cập</div>
+                        <div id="stat-visitor-count" class="stat-value">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">❤️ Lượt yêu thích</div>
+                        <div id="stat-fav-count" class="stat-value">0</div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </div>
 
-    <!-- TRANG CHI TIẾT VIDEO -->
+    <!-- TRANG CHI TIẾT AUDIO -->
     <div id="detail-view">
         <div class="player-wrapper" id="player-container">
             <button id="btn-exit-landscape" onclick="exitLandscapeMode()">
@@ -393,18 +1297,21 @@
 
         <div class="detail-info">
             <h1 class="detail-title">
-                <span id="detail-title">Tiêu đề video</span>
+                <span>🎧 <span id="detail-title">Tên Audio</span></span>
                 <span class="current-ep-badge" id="current-ep-badge"></span>
             </h1>
+
             <div class="detail-meta">
-                <span><i class="fa-regular fa-calendar"></i> <span id="detail-date">...</span></span>
-                <span><i class="fa-solid fa-folder"></i> <span id="detail-cat">...</span></span>
+                <span><i class="fa-solid fa-tag"></i> Thể loại: <b id="detail-cat">Audio</b></span>
+                <span><i class="fa-solid fa-clock"></i> Thời lượng: <b id="detail-duration">--</b></span>
+                <span><i class="fa-regular fa-calendar"></i> Ngày đăng: <b id="detail-date">--</b></span>
+                <span><i class="fa-solid fa-headphones"></i> Lượt nghe: <b id="detail-listens">0</b></span>
+                <span><i class="fa-solid fa-heart"></i> Lượt thích: <b id="detail-likes">0</b></span>
             </div>
 
-            <!-- DANH SÁCH TẬP (TỰ HIỆN KHI CÓ TỪ 2 TẬP TRỞ LÊN) -->
             <div class="episode-section" id="episode-section">
                 <div class="episode-header">
-                    <h3><i class="fa-solid fa-list-ol" style="color:var(--primary);"></i> Danh sách tập (<span id="ep-count">0</span>)</h3>
+                    <h3><i class="fa-solid fa-list-ol" style="color:var(--gold);"></i> Danh sách tập (<span id="ep-count">0</span>)</h3>
                     <div class="episode-nav-btns">
                         <button class="ep-nav-btn" id="btn-prev-ep" onclick="changeEpisode(-1)"><i class="fa-solid fa-chevron-left"></i> Tập trước</button>
                         <button class="ep-nav-btn" id="btn-next-ep" onclick="changeEpisode(1)">Tập sau <i class="fa-solid fa-chevron-right"></i></button>
@@ -414,30 +1321,37 @@
             </div>
 
             <div class="action-buttons">
+                <button class="action-btn play-main-btn" onclick="triggerDetailPlay()"><i class="fa-solid fa-play"></i> PHÁT AUDIO</button>
+                <button class="action-btn" id="btn-fav" onclick="toggleFavorite()"><i class="fa-solid fa-heart"></i> YÊU THÍCH</button>
+                <button class="action-btn" onclick="copyLink()"><i class="fa-solid fa-link"></i> SAO CHÉP LINK</button>
+                <button class="action-btn" onclick="shareSocial()"><i class="fa-solid fa-share-nodes"></i> CHIA SẺ</button>
                 <button class="action-btn rotate-btn" id="btn-rotate" onclick="toggleLandscapeMode()"><i class="fa-solid fa-rotate"></i> Xoay Ngang</button>
-                <button class="action-btn" id="btn-fav" onclick="toggleFavorite()"><i class="fa-solid fa-heart"></i> Yêu Thích</button>
-                <button class="action-btn" onclick="copyLink()"><i class="fa-solid fa-link"></i> Sao Chép Link</button>
-                <button class="action-btn" onclick="shareSocial()"><i class="fa-solid fa-share-nodes"></i> Chia Sẻ</button>
             </div>
 
-            <h3 style="margin-bottom: 10px;">Mô tả nội dung:</h3>
-            <div class="detail-desc" id="detail-desc">Nội dung mô tả...</div>
+            <h3 style="margin-bottom: 10px; font-size: 17px; font-weight: 800;">📝 GIỚI THIỆU</h3>
+            <div class="detail-desc" id="detail-desc">Nội dung giới thiệu Audio...</div>
 
-            <!-- KHU VỰC BÌNH LUẬN -->
+            <!-- CÓ THỂ BẠN SẼ THÍCH -->
+            <div class="related-section">
+                <h3 style="font-size: 17px; font-weight: 800;">🎧 CÓ THỂ BẠN SẼ THÍCH</h3>
+                <div class="related-grid" id="related-grid"></div>
+            </div>
+
+            <!-- BÌNH LUẬN NOEL -->
             <div class="comment-section">
-                <h3 class="comment-title"><i class="fa-regular fa-comments"></i> Bình luận (<span id="comment-count">0</span>)</h3>
-                
+                <h3 class="comment-title">🎄 Bình luận của người nghe (<span id="comment-count">0</span>)</h3>
+
                 <div class="require-login-box" id="require-login-box">
                     <p>Vui lòng đăng nhập để tham gia bình luận cùng mọi người.</p>
-                    <button class="btn-login" onclick="openAuthModal()">Đăng nhập ngay</button>
+                    <button class="btn-login" onclick="openAuthModal()">☃️ Đăng nhập ngay</button>
                 </div>
 
                 <div class="comment-input-box" id="comment-input-box">
                     <div class="comment-input-header">
-                        <img src="https://ui-avatars.com/api/?name=User&background=random" id="current-user-avatar">
+                        <img src="https://ui-avatars.com/api/?name=User&background=random" id="current-user-avatar" alt="Avatar">
                         <span id="current-user-name">Tên User</span>
                     </div>
-                    <textarea class="comment-textarea" id="comment-text" placeholder="Nhập bình luận của bạn về nội dung này..."></textarea>
+                    <textarea class="comment-textarea" id="comment-text" placeholder="Chia sẻ cảm nhận của bạn về câu chuyện Audio này..."></textarea>
                     <div style="overflow: hidden;">
                         <button class="btn-submit-comment" onclick="postComment()">Gửi Bình Luận</button>
                     </div>
@@ -451,82 +1365,588 @@
     <!-- TRANG YÊU THÍCH & LỊCH SỬ -->
     <div id="list-view" style="display: none; min-height: 60vh;">
         <div class="search-bar-container">
-            <h2 class="section-title" id="list-title" style="margin-top:20px;">Danh sách</h2>
+            <h2 class="section-title" id="list-title" style="margin-top:16px; padding:0;">Danh sách</h2>
         </div>
         <div class="grid-container" id="grid-list"></div>
     </div>
 
-    <nav class="bottom-nav">
-        <div class="nav-item active" id="nav-home" onclick="goHome()">
-            <i class="fa-solid fa-house"></i><span>Trang Chủ</span>
-        </div>
-        <div class="nav-item" id="nav-fav" onclick="showListView('favorites')">
-            <i class="fa-solid fa-heart"></i><span>Yêu Thích</span>
-        </div>
-        <div class="nav-item" id="nav-hist" onclick="showListView('history')">
-            <i class="fa-solid fa-clock-rotate-left"></i><span>Lịch Sử</span>
-        </div>
+    <!-- BOTTOM NAVIGATION MOBILE -->
+    <nav class="bottom-nav" aria-label="Điều hướng di động">
+        <div class="nav-item active" id="nav-home" onclick="goHome()"><i class="fa-solid fa-house"></i><span>Trang chủ</span></div>
+        <div class="nav-item" id="nav-audio" onclick="jumpToSection('all-audio-section', 'Tất cả')"><i class="fa-solid fa-headphones"></i><span>Audio</span></div>
+        <div class="nav-item" id="nav-hot" onclick="jumpToSection('hot-section', 'Hot')"><i class="fa-solid fa-fire"></i><span>Hot</span></div>
+        <div class="nav-item" id="nav-fav" onclick="showListView('favorites')"><i class="fa-solid fa-heart"></i><span>Yêu thích</span></div>
+        <div class="nav-item" id="nav-search" onclick="focusSearch()"><i class="fa-solid fa-magnifying-glass"></i><span>Tìm kiếm</span></div>
     </nav>
 
+    <!-- FOOTER NOEL -->
     <footer>
-        <div class="footer-logo">👑 Kai Tồ Audio</div>
-        <p>Nền tảng chia sẻ đánh giá truyện, phim và audio hàng đầu.</p>
-        <p style="font-size: 12px; margin-top: 20px;">&copy; 2026 Kai Tồ Review. All rights reserved.</p>
+        <div class="footer-logo">🎄 Kai Tồ Review</div>
+        <p>Nơi thư giãn cùng những câu chuyện Audio.</p>
+        <div class="footer-links">
+            <button class="footer-link-btn" onclick="goHome()">Trang chủ</button>
+            <button class="footer-link-btn" onclick="jumpToSection('all-audio-section', 'Tất cả')">Audio</button>
+            <button class="footer-link-btn" onclick="openInfoModal('contact')">Liên hệ</button>
+            <button class="footer-link-btn" onclick="openInfoModal('terms')">Điều khoản</button>
+            <button class="footer-link-btn" onclick="openInfoModal('privacy')">Chính sách</button>
+        </div>
+        <p style="font-size: 12px; margin-top: 12px;">© 2026 Kai Tồ Review</p>
     </footer>
 
-    <button id="btn-back-top" onclick="window.scrollTo({top:0, behavior:'smooth'})"><i class="fa-solid fa-arrow-up"></i></button>
+    <button id="btn-back-top" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Lên đầu trang"><i class="fa-solid fa-arrow-up"></i></button>
 
     <div class="toast" id="toast">Thông báo</div>
 
     <script>
+        /* =========================================================================
+           CẤU HÌNH KẾT NỐI DỮ LIỆU & QUẢNG CÁO
+           ========================================================================= */
         const API_URL = 'https://script.google.com/macros/s/AKfycbzuU0M9xSDUtqtu-Hzx9SHhfFTMtWTsOKH7ewkBhgh-pG_Gs4tZyXJhm1tdhLPrmLdE/exec';
-        
+
+        // Hook kết nối Firebase / Supabase / Backend nếu bạn cấu hình thêm sau này
+        window.KaiToDB = window.KaiToDB || {
+            async fetchStats() { return null; },
+            async recordView(itemId) { return null; },
+            async recordListen(itemId) { return null; },
+            async recordFavorite(itemId, isFav) { return null; },
+            async sendHeartbeat(payload) { return null; },
+            async fetchOnlineEstimate() { return null; }
+        };
+
         const AD_LINKS = [
             'https://vt.tiktok.com/ZS9PCdtrdf8rV-xqyzz/',
             'https://vt.tiktok.com/ZS9PVeqCJxtA2-aX4vQ/'
         ];
-        
-        // Cấu hình thời gian quảng cáo: 10 phút = 10 * 60 * 1000 mili giây.
-        const AD_COOLDOWN_MS = 10 * 60 * 1000; 
+        const AD_COOLDOWN_MS = 10 * 60 * 1000;
+        const HEARTBEAT_MS = 45 * 1000;
+        const ONLINE_WINDOW_MS = 3 * 60 * 1000;
 
         let allData = [];
         let currentItem = null;
         let currentEpisodes = [];
         let currentEpIndex = 0;
         let currentUser = null;
+        let activeCategory = 'Tất cả';
+        let countedSessionViews = new Set();
+        let countedSessionListens = new Set();
+        let snowIntervalId = null;
 
         document.addEventListener('DOMContentLoaded', async () => {
+            initChristmasLights();
             checkTikTokBrowser();
             checkTheme();
+            checkSnowEffectPref();
             checkLoginStatus();
+            initSessionVisitor();
+            showNoelWelcomeOncePerSession();
+
             await fetchData();
+            setupGlobalAudioListeners();
+            renderContinueListening();
+            updateOnlineEstimateUI();
+            startHeartbeatLoop();
+
             document.getElementById('global-loader').style.opacity = '0';
-            setTimeout(() => document.getElementById('global-loader').style.display = 'none', 500);
-            
-            const globalAudio = document.getElementById('global-audio');
-            globalAudio.addEventListener('ended', () => {
-                if (currentEpisodes.length > 1 && currentEpIndex < currentEpisodes.length - 1) {
-                    showToast("Đang chuyển sang tập tiếp theo...");
-                    selectEpisode(currentEpIndex + 1, false, true);
+            setTimeout(() => document.getElementById('global-loader').style.display = 'none', 400);
+        });
+
+        /* ---- DẢI ĐÈN & TUYẾT RƠI NHẸ ---- */
+        function initChristmasLights() {
+            const lightsEl = document.querySelector('.christmas-lights');
+            if (!lightsEl || lightsEl.children.length > 0) return;
+            const totalBulbs = window.innerWidth < 600 ? 14 : 28;
+            lightsEl.innerHTML = Array.from({ length: totalBulbs }, () => '<span class="bulb"></span>').join('');
+        }
+
+        function spawnSnowflake() {
+            if (document.body.classList.contains('no-effects') || document.hidden) return;
+            const layer = document.getElementById('snow-layer');
+            if (!layer || layer.childElementCount > 24) return;
+
+            const flake = document.createElement('span');
+            flake.className = 'snowflake';
+            flake.textContent = Math.random() > 0.35 ? '❄️' : '✦';
+            const size = 10 + Math.random() * 10;
+            const duration = 7 + Math.random() * 7;
+            const drift = (Math.random() * 60 - 30).toFixed(0) + 'px';
+
+            flake.style.left = (Math.random() * 100) + 'vw';
+            flake.style.fontSize = size + 'px';
+            flake.style.animationDuration = duration + 's';
+            flake.style.setProperty('--drift', drift);
+
+            layer.appendChild(flake);
+            setTimeout(() => flake.remove(), duration * 1000 + 200);
+        }
+
+        function startSnowLoop() {
+            if (snowIntervalId) clearInterval(snowIntervalId);
+            for (let i = 0; i < 8; i++) setTimeout(spawnSnowflake, i * 250);
+            snowIntervalId = setInterval(spawnSnowflake, 900);
+        }
+
+        function toggleSnowEffects() {
+            const isOff = document.body.classList.toggle('no-effects');
+            localStorage.setItem('kaito_no_effects', isOff ? '1' : '0');
+            updateSnowEffectButton(isOff);
+            showToast(isOff ? '❄️ Đã tắt hiệu ứng Noel' : '❄️ Đã bật hiệu ứng Noel');
+        }
+
+        function checkSnowEffectPref() {
+            const isOff = localStorage.getItem('kaito_no_effects') === '1';
+            if (isOff) document.body.classList.add('no-effects');
+            updateSnowEffectButton(isOff);
+            startSnowLoop();
+        }
+
+        function updateSnowEffectButton(isOff) {
+            const btn = document.getElementById('effect-toggle-btn');
+            const label = document.getElementById('effect-label');
+            if (btn) btn.classList.toggle('off', isOff);
+            if (label) label.textContent = isOff ? 'Bật hiệu ứng' : 'Tắt hiệu ứng';
+        }
+
+        /* ---- POPUP CHÀO MỪNG NOEL (1 LẦN / PHIÊN) ---- */
+        function showNoelWelcomeOncePerSession() {
+            if (sessionStorage.getItem('kaito_noel_welcomed') === '1') return;
+            setTimeout(() => {
+                const modal = document.getElementById('noel-welcome-modal');
+                if (modal) modal.style.display = 'flex';
+            }, 450);
+        }
+
+        function closeNoelWelcome() {
+            sessionStorage.setItem('kaito_noel_welcomed', '1');
+            const modal = document.getElementById('noel-welcome-modal');
+            if (modal) modal.style.display = 'none';
+        }
+
+        /* ---- TẢI DỮ LIỆU & CHUYỂN HƯỚNG AUDIO ---- */
+        function isAudioItem(item) {
+            if (!item) return false;
+            const cat = String(item.category || '').toLowerCase();
+            const rawUrl = String(item.videoUrl || '').toLowerCase();
+            return cat.includes('audio') || cat.includes('truyện') || cat.includes('nghe') ||
+                   rawUrl.includes('.mp3') || rawUrl.includes('.m4a') || rawUrl.includes('.wav') ||
+                   !rawUrl.includes('youtube.com/shorts');
+        }
+
+        async function fetchData() {
+            try {
+                const res = await fetch(API_URL);
+                if (!res.ok) throw new Error('HTTP error');
+                const data = await res.json();
+                const rawList = Array.isArray(data.videos) ? data.videos : [];
+                // Ưu tiên danh sách Audio / Truyện nghe trên nền tảng Audio
+                const audioOnly = rawList.filter(isAudioItem);
+                allData = audioOnly.length > 0 ? audioOnly : rawList;
+            } catch (error) {
+                allData = [];
+                showToast("⚠️ Không tải được dữ liệu từ máy chủ, hiển thị 0.");
+            }
+            renderHome(activeCategory, document.getElementById('searchBox').value);
+            renderRealStats();
+        }
+
+        function parseDurationMinutes(item) {
+            const text = `${item.duration || ''} ${item.desc || ''} ${item.title || ''}`;
+            const match = text.match(/(\d+)\s*(phút|min| phút)/i);
+            if (match) return parseInt(match[1], 10);
+            const eps = parseEpisodes(item.videoUrl);
+            return eps.length > 1 ? eps.length * 15 : 0;
+        }
+
+        function getStoredItemMetrics(item) {
+            const storedMap = JSON.parse(localStorage.getItem('kaito_real_metrics') || '{}');
+            const m = storedMap[item.id] || {};
+            const views = typeof m.views === 'number' ? m.views : (Number(item.views) || 0);
+            const listens = typeof m.listens === 'number' ? m.listens : (Number(item.listens) || 0);
+            const likes = typeof m.likes === 'number' ? m.likes : (Number(item.likes) || 0);
+            return { views, listens, likes };
+        }
+
+        function formatCompactNumber(num) {
+            const n = Number(num) || 0;
+            if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+            if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+            return n.toLocaleString('vi-VN');
+        }
+
+        function renderHome(category = 'Tất cả', search = '') {
+            activeCategory = category;
+            const gridNew = document.getElementById('grid-new');
+            const gridHot = document.getElementById('grid-hot');
+            const q = String(search || '').toLowerCase().trim();
+            const favIds = JSON.parse(localStorage.getItem('kaito_favs') || '[]').map(String);
+
+            let filtered = allData.filter(v => {
+                const hay = `${v.title || ''} ${v.storyTitle || ''} ${v.category || ''} ${v.author || ''} ${v.desc || ''}`.toLowerCase();
+                const matchSearch = !q || hay.includes(q);
+                if (!matchSearch) return false;
+
+                if (category === 'Tất cả') return true;
+                if (category === 'Hot') return Boolean(v.isHot) || String(v.status || '').toLowerCase() === 'hot';
+                if (category === 'Được yêu thích') return favIds.includes(String(v.id));
+                if (category === 'Audio dài') return parseDurationMinutes(v) >= 20 || parseEpisodes(v.videoUrl).length >= 3;
+                if (category === 'Audio ngắn') {
+                    const mins = parseDurationMinutes(v);
+                    return (mins > 0 && mins < 20) || String(v.category || '').toLowerCase().includes('ngắn');
+                }
+                return String(v.category || '').toLowerCase().includes(category.toLowerCase());
+            });
+
+            if (category === 'Mới cập nhật') {
+                filtered = [...filtered].reverse();
+            }
+
+            const hotItems = filtered.filter(v => Boolean(v.isHot) || String(v.status || '').toLowerCase() === 'hot');
+
+            if (allData.length === 0) {
+                const emptyAll = '<p style="grid-column:1/-1; text-align:center; color:var(--text-sub); padding:24px;">🎄 Hiện chưa có Audio nào trên hệ thống.</p>';
+                gridHot.innerHTML = emptyAll;
+                gridNew.innerHTML = emptyAll;
+                return;
+            }
+
+            gridHot.innerHTML = hotItems.length > 0
+                ? hotItems.map(createAudioCardHTML).join('')
+                : '<p style="grid-column:1/-1; text-align:center; color:var(--text-sub);">Chưa có Audio Hot phù hợp bộ lọc.</p>';
+
+            gridNew.innerHTML = filtered.length > 0
+                ? filtered.map(createAudioCardHTML).join('')
+                : '<p style="grid-column:1/-1; text-align:center; color:var(--text-sub);">Không tìm thấy Audio phù hợp.</p>';
+        }
+
+        function createAudioCardHTML(v) {
+            const isHot = Boolean(v.isHot) || String(v.status || '').toLowerCase() === 'hot';
+            const hotBadge = isHot ? '<span class="badge-hot">🔥 HOT</span>' : '';
+            const eps = parseEpisodes(v.videoUrl);
+            const epBadge = eps.length > 1 ? `<span class="badge-ep-count">${eps.length} tập</span>` : '';
+            const dateBadge = v.date ? `<span class="badge-date">${v.date}</span>` : '';
+            const metrics = getStoredItemMetrics(v);
+            const durationText = v.duration || (eps.length > 1 ? `${eps.length} phần` : 'Audio');
+            const genreText = v.category || 'Audio Truyện';
+
+            return `
+                <div class="card" onclick="openDetail('${v.id}')">
+                    <div class="card-thumb-wrap">
+                        <img class="card-thumb" src="${v.thumbnail}" loading="lazy" alt="${escapeHtml(v.title || 'Audio')}" onerror="this.src='https://images.unsplash.com/photo-1578632767115-351597cf2477?w=600'">
+                        ${hotBadge}
+                        ${epBadge}
+                        ${dateBadge}
+                    </div>
+                    <div class="card-info">
+                        <div class="card-genre-row">
+                            <span>🎧 ${escapeHtml(genreText)}</span>
+                            <span>⏱ ${escapeHtml(durationText)}</span>
+                        </div>
+                        <div class="card-title">${escapeHtml(v.title || 'Audio chưa đặt tên')}</div>
+                        <div class="card-metrics">
+                            <span>❤️ ${formatCompactNumber(metrics.likes)}</span>
+                            <span>👁 ${formatCompactNumber(metrics.listens)} lượt nghe</span>
+                        </div>
+                        <div class="card-footer-action">
+                            <button type="button" class="btn-card-play" onclick="event.stopPropagation(); quickPlayCard('${v.id}')">
+                                ▶ NGHE AUDIO
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        function quickPlayCard(id) {
+            openDetail(id, true);
+        }
+
+        function playFeaturedAudio() {
+            if (!allData.length) {
+                showToast("Chưa có Audio nào để phát.");
+                return;
+            }
+            const featured = allData.find(v => v.isHot) || allData[0];
+            openDetail(featured.id, true);
+        }
+
+        /* ---- HỆ THỐNG LƯỢT NGHE THỰC & THỐNG KÊ ---- */
+        function initSessionVisitor() {
+            const visitorKey = 'kaito_visitor_registered';
+            if (!localStorage.getItem(visitorKey)) {
+                localStorage.setItem(visitorKey, '1');
+                const totalVisitors = parseInt(localStorage.getItem('kaito_local_visitors') || '0', 10) + 1;
+                localStorage.setItem('kaito_local_visitors', String(totalVisitors));
+            }
+        }
+
+        function recordRealView(itemId) {
+            if (!itemId) return;
+            const sessionKey = `view_${itemId}`;
+            if (countedSessionViews.has(sessionKey)) return;
+            countedSessionViews.add(sessionKey);
+
+            const map = JSON.parse(localStorage.getItem('kaito_real_metrics') || '{}');
+            const cur = map[itemId] || { views: 0, listens: 0, likes: 0 };
+            cur.views = (Number(cur.views) || 0) + 1;
+            map[itemId] = cur;
+            localStorage.setItem('kaito_real_metrics', JSON.stringify(map));
+            window.KaiToDB.recordView(itemId).catch(() => {});
+            renderRealStats();
+        }
+
+        function recordRealListen(itemId) {
+            if (!itemId) return;
+            const sessionKey = `listen_${itemId}`;
+            if (countedSessionListens.has(sessionKey)) return;
+            countedSessionListens.add(sessionKey);
+
+            const map = JSON.parse(localStorage.getItem('kaito_real_metrics') || '{}');
+            const cur = map[itemId] || { views: 0, listens: 0, likes: 0 };
+            cur.listens = (Number(cur.listens) || 0) + 1;
+            map[itemId] = cur;
+            localStorage.setItem('kaito_real_metrics', JSON.stringify(map));
+
+            if (currentItem && String(currentItem.id) === String(itemId)) {
+                const el = document.getElementById('detail-listens');
+                if (el) el.textContent = Number(cur.listens).toLocaleString('vi-VN');
+            }
+            window.KaiToDB.recordListen(itemId).catch(() => {});
+            renderRealStats();
+        }
+
+        function renderRealStats() {
+            const totalAudio = allData.length;
+            let totalListens = 0;
+            let totalLikes = 0;
+
+            allData.forEach(item => {
+                const m = getStoredItemMetrics(item);
+                totalListens += m.listens;
+                totalLikes += m.likes;
+            });
+
+            const visitors = parseInt(localStorage.getItem('kaito_local_visitors') || '0', 10) || (totalAudio > 0 ? 1 : 0);
+
+            const elAudio = document.getElementById('stat-audio-count');
+            const elListens = document.getElementById('stat-listen-count');
+            const elVisitors = document.getElementById('stat-visitor-count');
+            const elFavs = document.getElementById('stat-fav-count');
+
+            if (elAudio) elAudio.textContent = totalAudio.toLocaleString('vi-VN');
+            if (elListens) elListens.textContent = totalListens.toLocaleString('vi-VN');
+            if (elVisitors) elVisitors.textContent = visitors.toLocaleString('vi-VN');
+            if (elFavs) elFavs.textContent = totalLikes.toLocaleString('vi-VN');
+        }
+
+        /* ---- ƯỚC LƯỢNG HOẠT ĐỘNG GẦN ĐÂY (HEARTBEAT) ---- */
+        function getSessionId() {
+            let sid = sessionStorage.getItem('kaito_session_id');
+            if (!sid) {
+                sid = 'sess_' + Math.random().toString(36).slice(2, 10);
+                sessionStorage.setItem('kaito_session_id', sid);
+            }
+            return sid;
+        }
+
+        function sendHeartbeat() {
+            const sid = getSessionId();
+            const now = Date.now();
+            const audioEl = document.getElementById('global-audio');
+            const isPlaying = Boolean(audioEl && !audioEl.paused && audioEl.src);
+
+            const sessions = JSON.parse(localStorage.getItem('kaito_active_sessions') || '{}');
+            sessions[sid] = { lastSeen: now, playing: isPlaying };
+
+            // Loại bỏ session quá hạn cửa sổ hoạt động
+            const activeEntries = Object.entries(sessions).filter(([, info]) => now - (info.lastSeen || 0) <= ONLINE_WINDOW_MS);
+            const cleaned = Object.fromEntries(activeEntries);
+            localStorage.setItem('kaito_active_sessions', JSON.stringify(cleaned));
+
+            window.KaiToDB.sendHeartbeat({ sessionId: sid, lastSeen: now, playing: isPlaying }).catch(() => {});
+            updateOnlineEstimateUI();
+        }
+
+        function updateOnlineEstimateUI() {
+            const now = Date.now();
+            const sessions = JSON.parse(localStorage.getItem('kaito_active_sessions') || '{}');
+            const activeCount = Object.values(sessions).filter(info => now - (info.lastSeen || 0) <= ONLINE_WINDOW_MS).length;
+            const displayCount = Math.max(activeCount, 1);
+
+            const text = `🟢 ~${displayCount} phiên đang hoạt động (ước tính)`;
+            const b1 = document.getElementById('online-badge-hot');
+            const b2 = document.getElementById('online-badge-all');
+            if (b1) b1.textContent = text;
+            if (b2) b2.textContent = text;
+        }
+
+        function startHeartbeatLoop() {
+            sendHeartbeat();
+            setInterval(sendHeartbeat, HEARTBEAT_MS);
+        }
+
+        /* ---- TIẾP TỤC NGHE ---- */
+        function saveListeningProgress(item, epIndex, currentSec, durationSec) {
+            if (!item) return;
+            const record = {
+                id: item.id,
+                title: item.title,
+                thumbnail: item.thumbnail,
+                epIndex: epIndex || 0,
+                currentTime: Math.floor(currentSec || 0),
+                duration: Math.floor(durationSec || 0),
+                updatedAt: Date.now()
+            };
+            localStorage.setItem('kaito_last_listening', JSON.stringify(record));
+            renderContinueListening();
+        }
+
+        function formatClock(sec) {
+            const s = Math.max(0, Math.floor(Number(sec) || 0));
+            const mins = Math.floor(s / 60);
+            const rem = s % 60;
+            return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+        }
+
+        function renderContinueListening() {
+            const section = document.getElementById('continue-listening-section');
+            const raw = localStorage.getItem('kaito_last_listening');
+            if (!section || !raw) {
+                if (section) section.style.display = 'none';
+                return;
+            }
+            try {
+                const rec = JSON.parse(raw);
+                const exists = allData.find(v => String(v.id) === String(rec.id));
+                if (!exists) {
+                    section.style.display = 'none';
+                    return;
+                }
+                document.getElementById('continue-thumb').src = rec.thumbnail || exists.thumbnail;
+                document.getElementById('continue-title').textContent = `Bạn đang nghe: ${rec.title || exists.title}`;
+                document.getElementById('continue-time').textContent = `Đã nghe ${formatClock(rec.currentTime)} / ${formatClock(rec.duration)}`;
+                section.style.display = 'block';
+            } catch (e) {
+                section.style.display = 'none';
+            }
+        }
+
+        function resumeLastListening() {
+            const raw = localStorage.getItem('kaito_last_listening');
+            if (!raw) return;
+            try {
+                const rec = JSON.parse(raw);
+                openDetail(rec.id, true, rec.currentTime || 0);
+            } catch (e) {}
+        }
+
+        /* ---- AUDIO PLAYER CỐ ĐỊNH ---- */
+        function setupGlobalAudioListeners() {
+            const audio = document.getElementById('global-audio');
+            if (!audio) return;
+
+            audio.addEventListener('play', () => {
+                document.getElementById('mini-player').classList.add('is-playing');
+                document.getElementById('mini-thumb').classList.add('spinning');
+                document.getElementById('mini-play-icon').className = 'fa-solid fa-pause';
+                const detailThumb = document.getElementById('detail-audio-thumb');
+                if (detailThumb) detailThumb.style.animation = 'spin 10s linear infinite';
+
+                if (currentItem) {
+                    recordRealListen(currentItem.id);
+                    saveListeningProgress(currentItem, currentEpIndex, audio.currentTime, audio.duration);
+                }
+                sendHeartbeat();
+            });
+
+            audio.addEventListener('pause', () => {
+                document.getElementById('mini-player').classList.remove('is-playing');
+                document.getElementById('mini-thumb').classList.remove('spinning');
+                document.getElementById('mini-play-icon').className = 'fa-solid fa-play';
+                const detailThumb = document.getElementById('detail-audio-thumb');
+                if (detailThumb) detailThumb.style.animation = 'none';
+                if (currentItem) {
+                    saveListeningProgress(currentItem, currentEpIndex, audio.currentTime, audio.duration);
                 }
             });
 
-            startAdCheckLoop();
-        });
+            audio.addEventListener('timeupdate', () => {
+                const cur = audio.currentTime || 0;
+                const dur = audio.duration || 0;
+                document.getElementById('audio-current-time').textContent = formatClock(cur);
+                document.getElementById('audio-total-time').textContent = formatClock(dur);
+                const seek = document.getElementById('audio-seek-bar');
+                if (seek && dur > 0) {
+                    seek.value = ((cur / dur) * 100).toFixed(1);
+                }
+                if (currentItem && Math.floor(cur) % 5 === 0) {
+                    saveListeningProgress(currentItem, currentEpIndex, cur, dur);
+                }
+            });
 
-        /* ---- CHẾ ĐỘ XOAY NGANG & TOÀN MÀN HÌNH ---- */
+            audio.addEventListener('ended', () => {
+                if (currentEpisodes.length > 1 && currentEpIndex < currentEpisodes.length - 1) {
+                    showToast("🎧 Đang chuyển sang tập tiếp theo...");
+                    selectEpisode(currentEpIndex + 1, false, true);
+                } else {
+                    playAdjacentAudio(1);
+                }
+            });
+        }
+
+        function toggleGlobalAudioPlay() {
+            const audio = document.getElementById('global-audio');
+            if (!audio.src) {
+                if (currentEpisodes.length > 0) startCurrentAudio();
+                return;
+            }
+            if (audio.paused) audio.play().catch(() => {});
+            else audio.pause();
+        }
+
+        function seekGlobalAudio(percent) {
+            const audio = document.getElementById('global-audio');
+            if (audio.duration) {
+                audio.currentTime = (Number(percent) / 100) * audio.duration;
+            }
+        }
+
+        function changeAudioRate(rate) {
+            const audio = document.getElementById('global-audio');
+            audio.playbackRate = parseFloat(rate) || 1;
+        }
+
+        function changeAudioVolume(vol) {
+            const audio = document.getElementById('global-audio');
+            audio.volume = Math.max(0, Math.min(1, parseFloat(vol) || 1));
+        }
+
+        function toggleExpandMiniPlayer() {
+            const player = document.getElementById('mini-player');
+            const icon = document.getElementById('mini-expand-icon');
+            const expanded = player.classList.toggle('expanded');
+            icon.className = expanded ? 'fa-solid fa-down-left-and-up-right-to-center' : 'fa-solid fa-up-right-and-down-left-from-center';
+        }
+
+        function playAdjacentAudio(step) {
+            if (currentEpisodes.length > 1) {
+                const nextEp = currentEpIndex + step;
+                if (nextEp >= 0 && nextEp < currentEpisodes.length) {
+                    selectEpisode(nextEp, false, true);
+                    return;
+                }
+            }
+            if (!allData.length || !currentItem) return;
+            const idx = allData.findIndex(v => String(v.id) === String(currentItem.id));
+            const nextItemIdx = (idx + step + allData.length) % allData.length;
+            openDetail(allData[nextItemIdx].id, true);
+        }
+
+        /* ---- CHẾ ĐỘ XOAY NGANG ---- */
         async function toggleLandscapeMode() {
             const playerWrap = document.getElementById('player-container');
-
-            // Nếu đang ở chế độ xoay ngang -> thoát
             if (playerWrap.classList.contains('landscape-mode') || document.fullscreenElement) {
                 exitLandscapeMode();
                 return;
             }
-
             const isPortrait = window.innerHeight > window.innerWidth;
-
-            // Thử Fullscreen gốc + khóa xoay ngang (hỗ trợ tốt trên Android / PC)
             if (playerWrap.requestFullscreen) {
                 try {
                     await playerWrap.requestFullscreen();
@@ -534,17 +1954,13 @@
                         await screen.orientation.lock('landscape').catch(() => {});
                     }
                     return;
-                } catch (e) {
-                    // Fallback xuống CSS xoay ngang bên dưới (iPhone Safari)
-                }
+                } catch (e) {}
             }
-
-            // Chế độ xoay ngang giả lập cho iPhone / trình duyệt không hỗ trợ lock orientation
             if (isPortrait) {
                 playerWrap.classList.add('landscape-mode');
                 document.body.classList.add('is-landscape');
             } else {
-                showToast("Màn hình của bạn đang ở chế độ ngang!");
+                showToast("Màn hình đang ở chế độ ngang!");
             }
         }
 
@@ -552,7 +1968,6 @@
             const playerWrap = document.getElementById('player-container');
             playerWrap.classList.remove('landscape-mode');
             document.body.classList.remove('is-landscape');
-
             if (document.fullscreenElement && document.exitFullscreen) {
                 document.exitFullscreen().catch(() => {});
             }
@@ -561,7 +1976,7 @@
             }
         }
 
-        /* ---- HỆ THỐNG TÁCH DANH SÁCH TẬP TỪ GOOGLE SHEET ---- */
+        /* ---- TÁCH DANH SÁCH TẬP ---- */
         function parseEpisodes(rawUrl) {
             if (!rawUrl) return [];
             const lines = String(rawUrl)
@@ -584,7 +1999,6 @@
             const section = document.getElementById('episode-section');
             const grid = document.getElementById('episode-grid');
             const badge = document.getElementById('current-ep-badge');
-
             const hasMultiple = currentEpisodes.length > 1 || (currentEpisodes.length === 1 && String(currentItem.videoUrl || '').includes('|'));
 
             if (!hasMultiple) {
@@ -592,7 +2006,6 @@
                 badge.style.display = 'none';
                 return;
             }
-
             section.style.display = 'block';
             badge.style.display = 'inline-block';
             badge.innerText = currentEpisodes[currentEpIndex]?.title || '';
@@ -600,7 +2013,7 @@
 
             grid.innerHTML = currentEpisodes.map((ep, idx) => `
                 <button class="ep-btn ${idx === currentEpIndex ? 'active' : ''}" onclick="selectEpisode(${idx})">
-                    ${ep.title}
+                    ${escapeHtml(ep.title)}
                 </button>
             `).join('');
 
@@ -610,43 +2023,33 @@
 
         function changeEpisode(step) {
             const nextIdx = currentEpIndex + step;
-            if (nextIdx >= 0 && nextIdx < currentEpisodes.length) {
-                selectEpisode(nextIdx);
-            }
+            if (nextIdx >= 0 && nextIdx < currentEpisodes.length) selectEpisode(nextIdx);
         }
 
-        function selectEpisode(index, isInitial = false, isAutoNext = false) {
+        function selectEpisode(index, isInitial = false, isAutoNext = false, startAtSec = 0) {
             if (index < 0 || index >= currentEpisodes.length) return;
-
             if (!isInitial && !isAutoNext && index !== currentEpIndex) {
                 if (checkAndTriggerAd()) {
-                    showToast("Đang mở quảng cáo... Vui lòng bấm lại tập để xem!");
+                    showToast("Đang mở quảng cáo... Vui lòng bấm lại tập để nghe!");
                     return;
                 }
             }
-
             currentEpIndex = index;
             localStorage.setItem('kaito_last_ep_' + currentItem.id, index.toString());
             renderEpisodeList();
-
-            const ep = currentEpisodes[currentEpIndex];
-            loadMediaPlayer(ep.url, !isInitial);
+            loadMediaPlayer(currentEpisodes[currentEpIndex].url, !isInitial, startAtSec);
         }
 
-        /* ---- HỆ THỐNG KIỂM SOÁT QUẢNG CÁO NGHIÊM NGẶT ---- */
+        /* ---- QUẢNG CÁO 10 PHÚT ---- */
         function checkAndTriggerAd() {
-            if (AD_LINKS.length === 0) return false;
-            
-            let lastAdTime = parseInt(localStorage.getItem('kaito_last_ad_time') || '0');
-            let now = Date.now();
-
+            if (!AD_LINKS.length) return false;
+            const lastAdTime = parseInt(localStorage.getItem('kaito_last_ad_time') || '0', 10);
+            const now = Date.now();
             if (now - lastAdTime >= AD_COOLDOWN_MS) {
-                let currentAdIndex = parseInt(localStorage.getItem('kaito_ad_index') || '0');
+                const currentAdIndex = parseInt(localStorage.getItem('kaito_ad_index') || '0', 10);
                 const adUrl = AD_LINKS[currentAdIndex];
-                
-                localStorage.setItem('kaito_ad_index', (currentAdIndex + 1) % AD_LINKS.length);
-                localStorage.setItem('kaito_last_ad_time', now.toString());
-
+                localStorage.setItem('kaito_ad_index', String((currentAdIndex + 1) % AD_LINKS.length));
+                localStorage.setItem('kaito_last_ad_time', String(now));
                 window.open(adUrl, '_blank');
                 return true;
             }
@@ -655,50 +2058,43 @@
 
         function startAdCheckLoop() {
             setInterval(() => {
-                let lastAdTime = parseInt(localStorage.getItem('kaito_last_ad_time') || '0');
-                let now = Date.now();
-                
-                let isWatching = (document.getElementById('detail-view').style.display === 'block') || 
-                                 (document.getElementById('mini-player').style.display === 'flex');
-                
+                const lastAdTime = parseInt(localStorage.getItem('kaito_last_ad_time') || '0', 10);
+                const now = Date.now();
+                const isWatching = (document.getElementById('detail-view').style.display === 'block') ||
+                                   (document.getElementById('mini-player').style.display === 'flex');
                 if (isWatching && (now - lastAdTime >= AD_COOLDOWN_MS)) {
                     exitLandscapeMode();
                     const globalAudio = document.getElementById('global-audio');
-                    if(globalAudio && !globalAudio.paused) globalAudio.pause();
-                    
+                    if (globalAudio && !globalAudio.paused) globalAudio.pause();
                     document.getElementById('force-ad-overlay').style.display = 'flex';
                 }
-            }, 5000); 
+            }, 5000);
         }
 
         function executeForceAd() {
-            let currentAdIndex = parseInt(localStorage.getItem('kaito_ad_index') || '0');
+            const currentAdIndex = parseInt(localStorage.getItem('kaito_ad_index') || '0', 10);
             const adUrl = AD_LINKS[currentAdIndex];
-            
-            localStorage.setItem('kaito_ad_index', (currentAdIndex + 1) % AD_LINKS.length);
-            localStorage.setItem('kaito_last_ad_time', Date.now().toString());
-
+            localStorage.setItem('kaito_ad_index', String((currentAdIndex + 1) % AD_LINKS.length));
+            localStorage.setItem('kaito_last_ad_time', String(Date.now()));
             window.open(adUrl, '_blank');
             document.getElementById('force-ad-overlay').style.display = 'none';
-            
             const globalAudio = document.getElementById('global-audio');
-            if(globalAudio && globalAudio.src) globalAudio.play();
+            if (globalAudio && globalAudio.src) globalAudio.play().catch(() => {});
         }
 
-        /* ---- ĐĂNG NHẬP & BÌNH LUẬN ---- */
+        /* ---- ĐĂNG NHẬP & BÌNH LUẬN CÓ LIKE ---- */
         function checkLoginStatus() {
-            let savedUser = localStorage.getItem('kaito_user');
+            const savedUser = localStorage.getItem('kaito_user');
             if (savedUser) {
                 currentUser = JSON.parse(savedUser);
-                let avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.name)}&background=random`;
-                document.getElementById('header-user-btn').innerHTML = `<img src="${avatarUrl}"> ${currentUser.name} <i class="fa-solid fa-right-from-bracket" onclick="logoutUser(event)" style="margin-left:5px;"></i>`;
-                
+                const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.name)}&background=dc2626&color=fff`;
+                document.getElementById('header-user-btn').innerHTML = `<img src="${avatarUrl}" alt="Avatar"> ${escapeHtml(currentUser.name)} <i class="fa-solid fa-right-from-bracket" onclick="logoutUser(event)" style="margin-left:4px;"></i>`;
                 document.getElementById('require-login-box').style.display = 'none';
                 document.getElementById('comment-input-box').style.display = 'block';
-                document.getElementById('current-user-name').innerText = currentUser.name;
+                document.getElementById('current-user-name').textContent = currentUser.name;
                 document.getElementById('current-user-avatar').src = avatarUrl;
             } else {
-                document.getElementById('header-user-btn').innerHTML = `<i class="fa-solid fa-user"></i> Đăng nhập`;
+                document.getElementById('header-user-btn').innerHTML = `☃️ Đăng nhập`;
                 document.getElementById('require-login-box').style.display = 'block';
                 document.getElementById('comment-input-box').style.display = 'none';
             }
@@ -708,13 +2104,14 @@
         function closeAuthModal() { document.getElementById('auth-modal').style.display = 'none'; }
 
         function processLogin() {
-            let name = document.getElementById('auth-username').value.trim();
-            if (name === '') { showToast('Vui lòng nhập tên hiển thị!'); return; }
-            currentUser = { name: name, id: 'user_' + Date.now() };
+            const name = document.getElementById('auth-username').value.trim();
+            if (!name) { showToast('Vui lòng nhập tên hiển thị!'); return; }
+            currentUser = { name, id: 'user_' + Date.now() };
             localStorage.setItem('kaito_user', JSON.stringify(currentUser));
-            showToast('Đăng nhập thành công!');
+            showToast('🎄 Đăng nhập thành công!');
             closeAuthModal();
             checkLoginStatus();
+            if (currentItem) loadComments(currentItem.id);
         }
 
         function logoutUser(event) {
@@ -723,337 +2120,280 @@
             currentUser = null;
             showToast('Đã đăng xuất!');
             checkLoginStatus();
+            if (currentItem) loadComments(currentItem.id);
         }
 
         function loadComments(videoId) {
-            let allComments = JSON.parse(localStorage.getItem('kaito_comments') || '{}');
-            let videoComments = allComments[videoId] || [];
-            
-            document.getElementById('comment-count').innerText = videoComments.length;
-            
-            if (videoComments.length === 0) {
-                document.getElementById('comment-list').innerHTML = '<p style="text-align:center; color:var(--text-sub); margin-top:10px;">Chưa có bình luận nào. Hãy là người đầu tiên!</p>';
+            const allComments = JSON.parse(localStorage.getItem('kaito_comments') || '{}');
+            const likedMap = JSON.parse(localStorage.getItem('kaito_comment_likes') || '{}');
+            const videoComments = allComments[videoId] || [];
+            document.getElementById('comment-count').textContent = videoComments.length;
+
+            if (!videoComments.length) {
+                document.getElementById('comment-list').innerHTML = '<p style="text-align:center; color:var(--text-sub); margin-top:8px;">🎄 Chưa có bình luận nào. Hãy là người đầu tiên!</p>';
                 return;
             }
 
-            let html = videoComments.map(c => {
-                let avatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(c.userName)}&background=random`;
+            document.getElementById('comment-list').innerHTML = videoComments.map((c, idx) => {
+                const cid = c.id || `${videoId}_${idx}`;
+                const likesCount = Number(c.likes) || 0;
+                const isLiked = Boolean(likedMap[cid]);
+                const avatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(c.userName)}&background=15803d&color=fff`;
                 return `
                 <div class="comment-item">
-                    <img src="${avatar}" class="comment-avatar">
+                    <img src="${avatar}" class="comment-avatar" alt="Avatar">
                     <div class="comment-content">
-                        <div class="comment-user">${c.userName} <span class="comment-date">• ${c.date}</span></div>
-                        <div class="comment-text">${c.text.replace(/\n/g, '<br>')}</div>
+                        <div class="comment-user">${escapeHtml(c.userName)} <span class="comment-date">• ${escapeHtml(c.date)}</span></div>
+                        <div class="comment-text">${escapeHtml(c.text).replace(/\n/g, '<br>')}</div>
+                        <button type="button" class="btn-like-comment ${isLiked ? 'liked' : ''}" onclick="toggleCommentLike('${videoId}', '${cid}')">
+                            ❤️ <span>${likesCount}</span>
+                        </button>
                     </div>
                 </div>`;
             }).join('');
-            
-            document.getElementById('comment-list').innerHTML = html;
+        }
+
+        function toggleCommentLike(videoId, commentId) {
+            const allComments = JSON.parse(localStorage.getItem('kaito_comments') || '{}');
+            const likedMap = JSON.parse(localStorage.getItem('kaito_comment_likes') || '{}');
+            const list = allComments[videoId] || [];
+            const wasLiked = Boolean(likedMap[commentId]);
+
+            list.forEach((c, idx) => {
+                const cid = c.id || `${videoId}_${idx}`;
+                if (cid === commentId) {
+                    c.id = cid;
+                    c.likes = Math.max(0, (Number(c.likes) || 0) + (wasLiked ? -1 : 1));
+                }
+            });
+
+            likedMap[commentId] = !wasLiked;
+            localStorage.setItem('kaito_comments', JSON.stringify(allComments));
+            localStorage.setItem('kaito_comment_likes', JSON.stringify(likedMap));
+            loadComments(videoId);
         }
 
         function postComment() {
-            let text = document.getElementById('comment-text').value.trim();
-            if (text === '' || !currentItem) return;
+            if (!currentUser) { openAuthModal(); return; }
+            const text = document.getElementById('comment-text').value.trim();
+            if (!text || !currentItem) return;
 
-            let newComment = {
+            const newComment = {
+                id: 'cmt_' + Date.now(),
                 userName: currentUser.name,
-                text: text,
-                date: new Date().toLocaleDateString('vi-VN') + ' ' + new Date().toLocaleTimeString('vi-VN', {hour: '2-digit', minute:'2-digit'})
+                text,
+                likes: 0,
+                date: new Date().toLocaleDateString('vi-VN') + ' ' + new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
             };
 
-            let allComments = JSON.parse(localStorage.getItem('kaito_comments') || '{}');
+            const allComments = JSON.parse(localStorage.getItem('kaito_comments') || '{}');
             if (!allComments[currentItem.id]) allComments[currentItem.id] = [];
-            
             allComments[currentItem.id].unshift(newComment);
             localStorage.setItem('kaito_comments', JSON.stringify(allComments));
-            
+
             document.getElementById('comment-text').value = '';
-            showToast('Đã gửi bình luận!');
+            showToast('🎄 Đã gửi bình luận!');
             loadComments(currentItem.id);
         }
 
-        function checkTikTokBrowser() {
-            const ua = navigator.userAgent || navigator.vendor || window.opera;
-            if (ua.indexOf("TikTok") > -1 || ua.indexOf("Bytedance") > -1 || ua.indexOf("musical_ly") > -1) {
-                document.getElementById('tiktok-overlay').style.display = 'flex';
-            }
-        }
-
-        async function fetchData() {
-            try {
-                const res = await fetch(API_URL);
-                const data = await res.json();
-                allData = data.videos || [];
-                renderHome();
-            } catch (error) { showToast("Lỗi tải dữ liệu!"); }
-        }
-
-        function isCategoryMatch(itemCat, targetCat) {
-            if (!targetCat || targetCat === 'Tất cả') return true;
-            if (!itemCat) return false;
-            let iCat = itemCat.toLowerCase().trim();
-            let tCat = targetCat.toLowerCase().trim();
-            if (tCat.includes('audio') || tCat.includes('nghe')) return iCat.includes('audio') || iCat.includes('nghe');
-            if (tCat.includes('truyện')) return iCat.includes('truyện') || iCat.includes('manga') || iCat.includes('comic');
-            if (tCat.includes('video')) return iCat.includes('video') || iCat.includes('phim');
-            return iCat.includes(tCat);
-        }
-
-        function renderHome(category = 'Tất cả', search = '') {
-            const gridNew = document.getElementById('grid-new');
-            const gridHot = document.getElementById('grid-hot');
-            let filtered = allData.filter(v => {
-                let matchCat = isCategoryMatch(v.category, category);
-                let matchSearch = v.title.toLowerCase().includes(search.toLowerCase());
-                return matchCat && matchSearch;
-            });
-            let hotItems = filtered.filter(v => v.isHot);
-            gridHot.innerHTML = hotItems.length > 0 ? hotItems.map(createCardHTML).join('') : '<p style="grid-column:1/-1; text-align:center; color:var(--text-sub);">Không có nội dung nổi bật.</p>';
-            gridNew.innerHTML = filtered.length > 0 ? filtered.map(createCardHTML).join('') : '<p style="grid-column:1/-1; text-align:center; color:var(--text-sub);">Không tìm thấy nội dung phù hợp.</p>';
-        }
-
-        function createCardHTML(v) {
-            let hotBadge = v.isHot ? '<span class="badge-hot">HOT</span>' : '';
-            let eps = parseEpisodes(v.videoUrl);
-            let epBadge = eps.length > 1 ? `<span class="badge-ep-count">${eps.length} tập</span>` : '';
-            let dateBadge = v.date ? `<span class="badge-date">${v.date}</span>` : '';
-            return `
-                <div class="card" onclick="openDetail(${v.id})">
-                    <div class="card-thumb-wrap">
-                        <img class="card-thumb" src="${v.thumbnail}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1578632767115-351597cf2477?w=600'">
-                        ${hotBadge}
-                        ${epBadge}
-                        ${dateBadge}
-                    </div>
-                    <div class="card-info">
-                        <div class="card-title">${v.title}</div>
-                        <div class="card-desc">${v.desc || 'Bấm để xem chi tiết.'}</div>
-                    </div>
-                </div>`;
-        }
-
-        function filterCategory(cat, btnElement) {
-            document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
-            btnElement.classList.add('active');
-            renderHome(cat, document.getElementById('searchBox').value);
-        }
-        function handleSearch() {
-            let activePill = document.querySelector('.cat-pill.active');
-            let cat = activePill ? activePill.innerText.replace(/🔥 |📖 |🎧 |🎬 /g, '') : 'Tất cả';
-            renderHome(cat, document.getElementById('searchBox').value);
-        }
-        function goHome() {
-            exitLandscapeMode();
-            document.getElementById('main-view').style.display = 'block';
-            document.getElementById('detail-view').style.display = 'none';
-            document.getElementById('list-view').style.display = 'none';
-            updateBottomNav('nav-home');
-        }
-
-        function openDetail(id) {
+        /* ---- CHI TIẾT & TRÌNH PHÁT ---- */
+        function openDetail(id, autoPlayAfterOpen = false, startAtSec = 0) {
             if (checkAndTriggerAd()) {
-                showToast("Đang mở quảng cáo... Vui lòng bấm vào lại Video để xem!");
-                return; 
+                showToast("Đang mở quảng cáo... Vui lòng bấm lại Audio để nghe!");
+                return;
             }
 
-            let isSameVideo = currentItem && currentItem.id == id;
-            currentItem = allData.find(v => v.id == id);
-            if(!currentItem) return;
+            const found = allData.find(v => String(v.id) === String(id));
+            if (!found) return;
+            currentItem = found;
 
-            saveHistory(id);
-            loadComments(id);
+            recordRealView(currentItem.id);
+            saveHistory(currentItem.id);
+            loadComments(currentItem.id);
+            renderRelatedAudios(currentItem);
 
             document.getElementById('main-view').style.display = 'none';
             document.getElementById('list-view').style.display = 'none';
             document.getElementById('detail-view').style.display = 'block';
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
-            document.getElementById('detail-title').innerText = currentItem.title;
-            document.getElementById('detail-date').innerText = currentItem.date || 'Đang cập nhật';
-            document.getElementById('detail-cat').innerText = currentItem.category;
-            document.getElementById('detail-desc').innerText = currentItem.desc;
+            const metrics = getStoredItemMetrics(currentItem);
+            const eps = parseEpisodes(currentItem.videoUrl);
+            document.getElementById('detail-title').textContent = currentItem.title || 'Audio';
+            document.getElementById('detail-cat').textContent = currentItem.category || 'Audio Truyện';
+            document.getElementById('detail-duration').textContent = currentItem.duration || (eps.length > 1 ? `${eps.length} tập` : 'Audio');
+            document.getElementById('detail-date').textContent = currentItem.date || 'Đang cập nhật';
+            document.getElementById('detail-listens').textContent = metrics.listens.toLocaleString('vi-VN');
+            document.getElementById('detail-likes').textContent = metrics.likes.toLocaleString('vi-VN');
+            document.getElementById('detail-desc').textContent = currentItem.desc || 'Câu chuyện Audio trên kênh Kai Tồ Review.';
 
             checkFavoriteStatus();
 
-            const playerContent = document.getElementById('player-content');
-            if (isSameVideo && playerContent.innerHTML.trim() !== '') {
-                renderEpisodeList();
-                return;
-            }
-
-            currentEpisodes = parseEpisodes(currentItem.videoUrl);
-            let savedEp = parseInt(localStorage.getItem('kaito_last_ep_' + currentItem.id) || '0');
+            currentEpisodes = eps;
+            let savedEp = parseInt(localStorage.getItem('kaito_last_ep_' + currentItem.id) || '0', 10);
             if (isNaN(savedEp) || savedEp < 0 || savedEp >= currentEpisodes.length) savedEp = 0;
 
             if (currentEpisodes.length > 0) {
-                selectEpisode(savedEp, true);
+                selectEpisode(savedEp, true, autoPlayAfterOpen, startAtSec);
             } else {
                 document.getElementById('episode-section').style.display = 'none';
                 document.getElementById('current-ep-badge').style.display = 'none';
-                playerContent.innerHTML = '<div style="display:flex;height:100%;align-items:center;justify-content:center;color:#94a3b8;">Nội dung đang được cập nhật...</div>';
+                document.getElementById('player-content').innerHTML = '<div style="display:flex;height:100%;align-items:center;justify-content:center;color:#94a3b8;">Audio đang được cập nhật...</div>';
             }
         }
 
-        function loadMediaPlayer(url, autoStartAudio = false) {
+        function renderRelatedAudios(targetItem) {
+            const grid = document.getElementById('related-grid');
+            if (!grid) return;
+            const others = allData.filter(v => String(v.id) !== String(targetItem.id)).slice(0, 4);
+            grid.innerHTML = others.length > 0
+                ? others.map(createAudioCardHTML).join('')
+                : '<p style="color:var(--text-sub); font-size:13px;">Chưa có Audio đề xuất khác.</p>';
+        }
+
+        function triggerDetailPlay() {
+            if (!currentEpisodes.length) return;
+            startCurrentAudio(false);
+        }
+
+        function loadMediaPlayer(url, autoStartAudio = false, startAtSec = 0) {
             const playerContent = document.getElementById('player-content');
             const rotateBtn = document.getElementById('btn-rotate');
-            url = (url || '').trim();
+            url = String(url || '').trim();
 
             function getYouTubeEmbedUrl(ytUrl) {
                 const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=|shorts\/)([^#\&\?]*).*/;
                 const match = ytUrl.match(regExp);
-                if (match && match[2].length === 11) return `https://www.youtube.com/embed/${match[2]}`;
-                return null;
+                return (match && match[2].length === 11) ? `https://www.youtube.com/embed/${match[2]}` : null;
             }
 
             function getBilibiliEmbedUrl(bUrl) {
                 if (!bUrl.includes('bilibili') && !bUrl.includes('b23.tv')) return null;
                 if (bUrl.includes('player.bilibili.com')) return bUrl;
                 const bvMatch = bUrl.match(/(BV[a-zA-Z0-9]+)/i);
-                if (bvMatch) return `https://player.bilibili.com/player.html?bvid=${bvMatch[1]}&high_quality=1&danmaku=0`;
-                return null;
+                return bvMatch ? `https://player.bilibili.com/player.html?bvid=${bvMatch[1]}&high_quality=1&danmaku=0` : null;
             }
 
             const ytEmbed = getYouTubeEmbedUrl(url);
             const biliEmbed = getBilibiliEmbedUrl(url);
-            const isAudioMode = (!url.toLowerCase().endsWith('.mp4')) && (
-                url.toLowerCase().includes('.mp3') ||
-                url.toLowerCase().includes('.m4a') ||
-                isCategoryMatch(currentItem.category, 'Audio')
-            );
+            const isVideoFile = url.toLowerCase().endsWith('.mp4') || Boolean(ytEmbed) || Boolean(biliEmbed);
+            if (rotateBtn) rotateBtn.style.display = isVideoFile ? 'inline-flex' : 'none';
 
-            if (rotateBtn) rotateBtn.style.display = isAudioMode ? 'none' : 'flex';
-
-            if (ytEmbed) {
-                playerContent.innerHTML = `
-                    <iframe 
-                        src="${ytEmbed}?autoplay=1&rel=0&fs=1&playsinline=1" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" 
-                        allowfullscreen 
-                        webkitallowfullscreen 
-                        mozallowfullscreen 
-                        referrerpolicy="strict-origin-when-cross-origin">
-                    </iframe>`;
-            }
-            else if (biliEmbed) {
-                playerContent.innerHTML = `
-                    <iframe 
-                        src="${biliEmbed}" 
-                        scrolling="no" 
-                        border="0" 
-                        frameborder="no" 
-                        framespacing="0" 
-                        allow="autoplay; fullscreen; encrypted-media; picture-in-picture" 
-                        allowfullscreen 
-                        webkitallowfullscreen 
-                        mozallowfullscreen>
-                    </iframe>`;
-            }
-            else if (isAudioMode) {
+            if (!isVideoFile) {
                 const epLabel = currentEpisodes.length > 1 ? ` (${currentEpisodes[currentEpIndex].title})` : '';
                 playerContent.innerHTML = `
-                    <div style="background:var(--bg-surface); width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 20px; position:relative;">
-                        <img id="detail-audio-thumb" src="${currentItem.thumbnail}" style="width:140px; height:140px; border-radius:50%; object-fit:cover; margin-bottom:25px; box-shadow: 0 4px 15px rgba(0,0,0,0.6);">
-                        <div id="custom-play-btn" onclick="startCurrentAudio()" style="background:var(--primary); width:70px; height:70px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:28px; color:#fff; cursor:pointer; box-shadow:0 6px 20px rgba(139, 92, 246, 0.6); transition:0.3s; z-index:10; animation: pulse 2s infinite;">
-                            <i class="fa-solid fa-play" style="margin-left: 5px;"></i>
-                        </div>
-                        <p id="audio-hint-text" style="margin-top:15px; font-weight:bold; color:var(--text-sub); text-align:center;">Nhấn để phát${epLabel} (Hỗ trợ lướt web nền)</p>
+                    <div style="background:linear-gradient(145deg, var(--bg-surface), var(--bg-surface-2)); width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 20px; position:relative;">
+                        <img id="detail-audio-thumb" src="${currentItem.thumbnail}" alt="Bìa Audio" style="width:136px; height:136px; border-radius:50%; object-fit:cover; margin-bottom:20px; border:3px solid var(--gold); box-shadow: 0 6px 20px rgba(0,0,0,0.55);">
+                        <button type="button" id="custom-play-btn" onclick="startCurrentAudio()" style="background:linear-gradient(135deg, var(--primary), #991b1b); padding:12px 26px; border-radius:30px; display:inline-flex; align-items:center; gap:9px; font-size:15px; font-weight:800; color:#fff; border:1px solid var(--gold); cursor:pointer; box-shadow:0 6px 20px rgba(220,38,38,0.45); animation: pulse 2.2s infinite;">
+                            <i class="fa-solid fa-play"></i> PHÁT AUDIO${escapeHtml(epLabel)}
+                        </button>
+                        <p id="audio-hint-text" style="margin-top:12px; font-size:12px; font-weight:700; color:var(--text-sub); text-align:center;">🎧 Nhấn để nghe trên thanh Player cố định phía dưới</p>
                     </div>`;
-                
+
                 if (autoStartAudio) {
-                    startCurrentAudio(true);
+                    startCurrentAudio(true, startAtSec);
                 }
-            } 
-            else if (url.toLowerCase().endsWith('.mp4')) {
+            } else if (ytEmbed) {
+                playerContent.innerHTML = `<iframe src="${ytEmbed}?autoplay=1&rel=0&fs=1&playsinline=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen webkitallowfullscreen mozallowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+            } else if (biliEmbed) {
+                playerContent.innerHTML = `<iframe src="${biliEmbed}" scrolling="no" border="0" frameborder="no" framespacing="0" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe>`;
+            } else {
                 playerContent.innerHTML = `<video controls autoplay playsinline webkit-playsinline style="width: 100%; height: 100%; object-fit: contain; background: #000;"><source src="${url}" type="video/mp4"></video>`;
-            }
-            else if (url.includes('drive.google.com')) {
-                let driveId = '';
-                const match1 = url.match(/\/file\/d\/([^\/\?]+)/);
-                const match2 = url.match(/id=([^\&]+)/);
-                if (match1) driveId = match1[1];
-                else if (match2) driveId = match2[1];
-                let cleanDriveUrl = driveId ? `https://drive.google.com/file/d/${driveId}/preview` : url;
-                playerContent.innerHTML = `<iframe src="${cleanDriveUrl}" allow="autoplay; fullscreen" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe>`;
-            }
-            else {
-                playerContent.innerHTML = `<iframe src="${url}" allow="autoplay; fullscreen" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe>`;
             }
         }
 
-        function startCurrentAudio(skipAdCheck = false) {
+        function startCurrentAudio(skipAdCheck = false, startAtSec = 0) {
             if (!skipAdCheck && checkAndTriggerAd()) {
-                showToast("Đang mở quảng cáo... Vui lòng nhấn Play lại lần nữa!");
-                return; 
+                showToast("Đang mở quảng cáo... Vui lòng bấm nút phát lại!");
+                return;
             }
 
             const ep = currentEpisodes[currentEpIndex];
-            if (!ep) return;
+            if (!ep || !currentItem) return;
 
             const miniPlayer = document.getElementById('mini-player');
-            miniPlayer.style.display = 'flex';
-            document.getElementById('mini-thumb').src = currentItem.thumbnail;
-            
+            miniPlayer.style.display = 'block';
+            document.getElementById('mini-thumb').src = currentItem.thumbnail || '';
             const epSuffix = currentEpisodes.length > 1 ? ` - ${ep.title}` : '';
-            document.getElementById('mini-title').innerText = currentItem.title + epSuffix;
+            document.getElementById('mini-title').textContent = (currentItem.title || 'Audio') + epSuffix;
+            document.getElementById('mini-sub').textContent = `🎄 ${currentItem.category || 'Audio Truyện'}`;
 
             const audioEl = document.getElementById('global-audio');
-            audioEl.src = ep.url;
+            if (audioEl.src !== ep.url) {
+                audioEl.src = ep.url;
+                audioEl.load();
+            }
+            if (startAtSec > 0) {
+                audioEl.addEventListener('loadedmetadata', function onMeta() {
+                    audioEl.removeEventListener('loadedmetadata', onMeta);
+                    if (startAtSec < audioEl.duration) audioEl.currentTime = startAtSec;
+                });
+            }
             audioEl.play().catch(() => {});
 
-            const thumb = document.getElementById('detail-audio-thumb');
-            if (thumb) thumb.style.animation = 'spin 10s linear infinite';
-            
-            const btn = document.getElementById('custom-play-btn');
-            if (btn) btn.style.display = 'none';
+            recordRealListen(currentItem.id);
+            saveListeningProgress(currentItem, currentEpIndex, startAtSec, audioEl.duration || 0);
 
             const hint = document.getElementById('audio-hint-text');
             if (hint) {
-                hint.innerText = `Đang phát${epSuffix}. Bạn có thể lướt web tiếp!`;
-                hint.style.color = "var(--primary)";
+                hint.textContent = `🎧 Đang phát${epSuffix} trên thanh Player bên dưới.`;
+                hint.style.color = 'var(--gold)';
             }
         }
 
         function closeMiniPlayer() {
-            document.getElementById('mini-player').style.display = 'none';
             const audioEl = document.getElementById('global-audio');
+            if (currentItem) {
+                saveListeningProgress(currentItem, currentEpIndex, audioEl.currentTime, audioEl.duration);
+            }
             audioEl.pause();
-            audioEl.src = "";
-            const thumb = document.getElementById('detail-audio-thumb');
-            if (thumb) thumb.style.animation = 'none';
-            const btn = document.getElementById('custom-play-btn');
-            if (btn) btn.style.display = 'flex';
-            const hint = document.getElementById('audio-hint-text');
-            if (hint) { hint.innerText = "Nhấn để phát (Hỗ trợ lướt web nền)"; hint.style.color = "var(--text-sub)"; }
+            document.getElementById('mini-player').style.display = 'none';
+            document.getElementById('mini-player').classList.remove('expanded');
         }
 
+        /* ---- YÊU THÍCH, LỊCH SỬ, CHIA SẺ, ĐIỀU HƯỚNG ---- */
         function saveHistory(id) {
             let hist = JSON.parse(localStorage.getItem('kaito_history') || '[]');
-            hist = hist.filter(item => item !== id);
-            hist.unshift(id);
+            hist = hist.filter(item => String(item) !== String(id));
+            hist.unshift(String(id));
             localStorage.setItem('kaito_history', JSON.stringify(hist.slice(0, 50)));
         }
 
         function toggleFavorite() {
-            if(!currentItem) return;
-            let favs = JSON.parse(localStorage.getItem('kaito_favs') || '[]');
+            if (!currentItem) return;
+            let favs = JSON.parse(localStorage.getItem('kaito_favs') || '[]').map(String);
             const btn = document.getElementById('btn-fav');
-            if(favs.includes(currentItem.id)) {
-                favs = favs.filter(id => id !== currentItem.id);
+            const map = JSON.parse(localStorage.getItem('kaito_real_metrics') || '{}');
+            const cur = map[currentItem.id] || getStoredItemMetrics(currentItem);
+            const idStr = String(currentItem.id);
+            let nowFav = false;
+
+            if (favs.includes(idStr)) {
+                favs = favs.filter(x => x !== idStr);
                 btn.classList.remove('active');
+                cur.likes = Math.max(0, (Number(cur.likes) || 0) - 1);
                 showToast("Đã xóa khỏi yêu thích!");
             } else {
-                favs.push(currentItem.id);
+                favs.push(idStr);
                 btn.classList.add('active');
-                showToast("Đã thêm vào yêu thích ❤");
+                cur.likes = (Number(cur.likes) || 0) + 1;
+                nowFav = true;
+                showToast("❤️ Đã thêm vào yêu thích!");
             }
+
+            map[currentItem.id] = cur;
             localStorage.setItem('kaito_favs', JSON.stringify(favs));
+            localStorage.setItem('kaito_real_metrics', JSON.stringify(map));
+            document.getElementById('detail-likes').textContent = Number(cur.likes).toLocaleString('vi-VN');
+            window.KaiToDB.recordFavorite(currentItem.id, nowFav).catch(() => {});
+            renderRealStats();
         }
 
         function checkFavoriteStatus() {
-            let favs = JSON.parse(localStorage.getItem('kaito_favs') || '[]');
+            if (!currentItem) return;
+            const favs = JSON.parse(localStorage.getItem('kaito_favs') || '[]').map(String);
             const btn = document.getElementById('btn-fav');
-            if(favs.includes(currentItem.id)) btn.classList.add('active');
+            if (favs.includes(String(currentItem.id))) btn.classList.add('active');
             else btn.classList.remove('active');
         }
 
@@ -1063,17 +2403,117 @@
             document.getElementById('detail-view').style.display = 'none';
             document.getElementById('list-view').style.display = 'block';
 
-            let ids = JSON.parse(localStorage.getItem(type === 'history' ? 'kaito_history' : 'kaito_favs') || '[]');
-            let list = ids.map(id => allData.find(v => v.id == id)).filter(Boolean);
-            
-            document.getElementById('list-title').innerText = type === 'history' ? 'Lịch sử xem' : 'Video Yêu Thích';
-            document.getElementById('grid-list').innerHTML = list.length > 0 ? list.map(createCardHTML).join('') : '<p style="grid-column:1/-1; text-align:center; color:var(--text-sub);">Chưa có dữ liệu nào ở đây.</p>';
-            
-            updateBottomNav(type === 'history' ? 'nav-hist' : 'nav-fav');
+            const ids = JSON.parse(localStorage.getItem(type === 'history' ? 'kaito_history' : 'kaito_favs') || '[]');
+            const list = ids.map(id => allData.find(v => String(v.id) === String(id))).filter(Boolean);
+            document.getElementById('list-title').innerHTML = `<span>${type === 'history' ? '🕒 Lịch sử nghe' : '❤️ Audio Yêu Thích'}</span>`;
+            document.getElementById('grid-list').innerHTML = list.length > 0
+                ? list.map(createAudioCardHTML).join('')
+                : '<p style="grid-column:1/-1; text-align:center; color:var(--text-sub);">Chưa có Audio nào trong mục này.</p>';
+            setActiveNav(type === 'history' ? 'home' : 'fav');
         }
 
-        function copyLink() { navigator.clipboard.writeText(window.location.href); showToast("Đã sao chép link website!"); }
-        function shareSocial() { if (navigator.share) { navigator.share({ title: currentItem.title, text: 'Xem ngay', url: window.location.href }); } else { copyLink(); } }
+        function copyLink() {
+            navigator.clipboard.writeText(window.location.href).catch(() => {});
+            showToast("🔗 Đã sao chép link!");
+        }
+
+        function shareSocial() {
+            const shareTitle = currentItem ? currentItem.title : 'Kai Tồ Review Audio';
+            const shareUrl = window.location.href;
+            if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+                navigator.share({ title: shareTitle, text: `Nghe Audio trên Kai Tồ Review: ${shareTitle}`, url: shareUrl }).catch(() => {});
+                return;
+            }
+            document.getElementById('share-item-title').textContent = shareTitle;
+            document.getElementById('share-modal').style.display = 'flex';
+        }
+
+        function closeShareModal() {
+            document.getElementById('share-modal').style.display = 'none';
+        }
+
+        function shareToPlatform(platform) {
+            const u = encodeURIComponent(window.location.href);
+            const t = encodeURIComponent(currentItem ? currentItem.title : 'Kai Tồ Review Audio');
+            let target = '';
+            if (platform === 'facebook') target = `https://www.facebook.com/sharer/sharer.php?u=${u}`;
+            else if (platform === 'messenger') target = `https://www.facebook.com/dialog/send?link=${u}&app_id=291494419107518&redirect_uri=${u}`;
+            else if (platform === 'zalo') target = `https://zalo.me/share/?url=${u}&title=${t}`;
+            if (target) window.open(target, '_blank', 'noopener,noreferrer');
+            closeShareModal();
+        }
+
+        function openInfoModal(kind) {
+            const titleEl = document.getElementById('info-modal-title');
+            const bodyEl = document.getElementById('info-modal-body');
+            if (kind === 'contact') {
+                titleEl.textContent = '🎄 Liên hệ Kai Tồ Review';
+                bodyEl.innerHTML = '<p>Kênh chuyên Audio Truyện của Kai Tồ Review. Mọi góp ý và hỗ trợ vui lòng liên hệ qua các kênh mạng xã hội chính thức của Kai Tồ Review.</p>';
+            } else if (kind === 'terms') {
+                titleEl.textContent = '📜 Điều khoản sử dụng';
+                bodyEl.innerHTML = '<p>Nội dung Audio phục vụ nhu cầu nghe giải trí cá nhân. Vui lòng không sao chép trái phép hàng loạt dữ liệu từ trang web.</p>';
+            } else {
+                titleEl.textContent = '🔒 Chính sách quyền riêng tư';
+                bodyEl.innerHTML = '<p>Tùy chọn giao diện, tiến độ nghe, danh sách yêu thích và bình luận được lưu cục bộ trên trình duyệt của bạn hoặc hệ thống lưu trữ cấu hình.</p>';
+            }
+            document.getElementById('info-modal').style.display = 'flex';
+        }
+
+        function filterCategory(cat, btnElement) {
+            document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+            if (btnElement) btnElement.classList.add('active');
+            renderHome(cat, document.getElementById('searchBox').value);
+        }
+
+        function handleSearch() {
+            renderHome(activeCategory, document.getElementById('searchBox').value);
+        }
+
+        function focusSearch() {
+            goHome();
+            setTimeout(() => {
+                const box = document.getElementById('searchBox');
+                if (box) { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); box.focus(); }
+            }, 80);
+            setActiveNav('search');
+        }
+
+        function jumpToSection(sectionId, catName) {
+            goHome();
+            if (catName) {
+                const matchingPill = Array.from(document.querySelectorAll('.cat-pill')).find(p => p.textContent.includes(catName));
+                filterCategory(catName, matchingPill || null);
+            }
+            setTimeout(() => {
+                const sec = document.getElementById(sectionId);
+                if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 80);
+            setActiveNav(sectionId === 'hot-section' ? 'hot' : 'audio');
+        }
+
+        function goHome() {
+            exitLandscapeMode();
+            document.getElementById('main-view').style.display = 'block';
+            document.getElementById('detail-view').style.display = 'none';
+            document.getElementById('list-view').style.display = 'none';
+            setActiveNav('home');
+        }
+
+        function setActiveNav(key) {
+            document.querySelectorAll('.bottom-nav .nav-item').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.desktop-nav .top-nav-link').forEach(el => el.classList.remove('active'));
+            const bEl = document.getElementById('nav-' + key);
+            const tEl = document.getElementById('top-' + key);
+            if (bEl) bEl.classList.add('active');
+            if (tEl) tEl.classList.add('active');
+        }
+
+        function checkTikTokBrowser() {
+            const ua = navigator.userAgent || navigator.vendor || window.opera;
+            if (ua.indexOf("TikTok") > -1 || ua.indexOf("Bytedance") > -1 || ua.indexOf("musical_ly") > -1) {
+                document.getElementById('tiktok-overlay').style.display = 'flex';
+            }
+        }
 
         function toggleTheme() {
             document.body.classList.toggle('light-mode');
@@ -1083,28 +2523,36 @@
         }
 
         function checkTheme() {
-            if(localStorage.getItem('kaito_theme') === 'light') {
+            if (localStorage.getItem('kaito_theme') === 'light') {
                 document.body.classList.add('light-mode');
                 document.getElementById('theme-icon').className = 'fa-solid fa-sun';
             }
         }
 
-        function updateBottomNav(id) {
-            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-            document.getElementById(id).classList.add('active');
-        }
-
         function showToast(msg) {
             const t = document.getElementById('toast');
-            t.innerText = msg;
+            t.textContent = msg;
             t.classList.add('show');
             setTimeout(() => t.classList.remove('show'), 2500);
         }
 
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
         window.addEventListener('scroll', () => {
             const btn = document.getElementById('btn-back-top');
-            if(window.scrollY > 300) btn.classList.add('show');
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 300) btn.classList.add('show');
             else btn.classList.remove('show');
+            if (header) {
+                if (window.scrollY > 40) header.classList.add('scrolled');
+                else header.classList.remove('scrolled');
+            }
         });
     </script>
 </body>
