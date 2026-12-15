@@ -828,18 +828,20 @@
             background: linear-gradient(160deg, var(--bg-surface), #0a1b2a);
             width: 100%;
             max-width: 430px;
-            padding: 28px 24px;
+            padding: 24px 22px;
             border-radius: 22px;
             border: 1px solid rgba(250, 204, 21, 0.35);
             text-align: center;
             position: relative;
             box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+            max-height: 90vh;
+            overflow-y: auto;
         }
         .light-mode .modal-box { background: linear-gradient(160deg, #ffffff, #f0f7fa); }
         .modal-close {
             position: absolute;
-            top: 14px;
-            right: 14px;
+            top: 12px;
+            right: 12px;
             background: var(--bg-surface-2);
             border: 1px solid var(--border-color);
             width: 32px;
@@ -848,17 +850,28 @@
             font-size: 16px;
             color: var(--text-main);
             cursor: pointer;
+            z-index: 2;
         }
-        .modal-title { font-size: 20px; font-weight: 800; margin-bottom: 12px; color: var(--text-main); }
+        .noel-welcome-img {
+            width: 100%;
+            max-height: 185px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 1px solid rgba(250, 204, 21, 0.38);
+            margin-bottom: 12px;
+            display: block;
+            background: #060d17;
+        }
+        .modal-title { font-size: 19px; font-weight: 800; margin-bottom: 10px; color: var(--text-main); }
         .noel-welcome-quote {
             background: var(--bg-surface-2);
             border: 1px solid rgba(250, 204, 21, 0.25);
             border-radius: 14px;
-            padding: 14px;
+            padding: 13px;
             font-size: 13px;
-            line-height: 1.65;
+            line-height: 1.6;
             color: var(--text-sub);
-            margin-bottom: 18px;
+            margin-bottom: 16px;
             text-align: left;
         }
         .modal-input {
@@ -1033,11 +1046,11 @@
         <h3 style="color: var(--gold); font-size: 16px;">🎄 Đang tải kho Audio Noel...</h3>
     </div>
 
-    <!-- POPUP CHÀO MỪNG NOEL (CHỈ HIỆN 1 LẦN / PHIÊN) -->
+    <!-- POPUP CHÀO MỪNG NOEL CÓ ẢNH GIF (CHỈ HIỆN 1 LẦN / PHIÊN) -->
     <div id="noel-welcome-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="noel-welcome-title">
         <div class="modal-box">
             <button class="modal-close" onclick="closeNoelWelcome()" aria-label="Đóng thông báo"><i class="fa-solid fa-xmark"></i></button>
-            <div style="font-size: 42px; margin-bottom: 10px;">🎄✨🎁</div>
+            <img src="https://i.postimg.cc/HW8GbpJJ/Hoat-anh-Giang-sinh-Kai-To-Audio-ruc-ro.gif" alt="Ảnh chào mừng Giáng Sinh Kai Tồ Review" class="noel-welcome-img" onerror="this.style.display='none'">
             <h2 id="noel-welcome-title" class="modal-title">🎄 CHÀO MỪNG BẠN ĐẾN VỚI KAI TỒ REVIEW 🎄</h2>
             <div class="noel-welcome-quote">
                 <p style="margin-bottom: 8px;">❄️ Chúc bạn có những phút giây thư giãn cùng kho Audio của Kai Tồ Review!</p>
@@ -1537,7 +1550,6 @@
                 if (!res.ok) throw new Error('HTTP error');
                 const data = await res.json();
                 const rawList = Array.isArray(data.videos) ? data.videos : [];
-                // Ưu tiên danh sách Audio / Truyện nghe trên nền tảng Audio
                 const audioOnly = rawList.filter(isAudioItem);
                 allData = audioOnly.length > 0 ? audioOnly : rawList;
             } catch (error) {
@@ -1755,7 +1767,6 @@
             const sessions = JSON.parse(localStorage.getItem('kaito_active_sessions') || '{}');
             sessions[sid] = { lastSeen: now, playing: isPlaying };
 
-            // Loại bỏ session quá hạn cửa sổ hoạt động
             const activeEntries = Object.entries(sessions).filter(([, info]) => now - (info.lastSeen || 0) <= ONLINE_WINDOW_MS);
             const cleaned = Object.fromEntries(activeEntries);
             localStorage.setItem('kaito_active_sessions', JSON.stringify(cleaned));
