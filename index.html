@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -1428,7 +1429,7 @@
 
         const AD_LINKS = [
             'https://vt.tiktok.com/ZS9aynPsdUQH7-EcgDg/',
-            'https://alolink.me/tiktok'
+            'https://alolink.me/tiktok',
             'https://alolink.me/tiktok2'
         ];
         const AD_COOLDOWN_MS = 10 * 60 * 1000;
@@ -1459,6 +1460,7 @@
             renderContinueListening();
             updateOnlineEstimateUI();
             startHeartbeatLoop();
+            startAdCheckLoop();
 
             document.getElementById('global-loader').style.opacity = '0';
             setTimeout(() => document.getElementById('global-loader').style.display = 'none', 400);
@@ -1514,7 +1516,7 @@
         }
 
         function updateSnowEffectButton(isOff) {
-            const btn = document.getElementById('effect-toggle-btn');
+            const btn = document.getElementById('btn-effect-toggle');
             const label = document.getElementById('effect-label');
             if (btn) btn.classList.toggle('off', isOff);
             if (label) label.textContent = isOff ? 'Bật hiệu ứng' : 'Tắt hiệu ứng';
@@ -2566,6 +2568,50 @@
                 else header.classList.remove('scrolled');
             }
         });
+    </script>
+
+    <script>
+        // Tự động lấy link quảng cáo từ tab LinkQuangCao trên Google Sheet
+        (async function loadAdsFromSheet() {
+            try {
+                if (typeof API_URL === 'undefined' || !API_URL) return;
+                const res = await fetch(API_URL + '?action=get_ads');
+                const data = await res.json();
+                if (data && data.ok && Array.isArray(data.ads) && data.ads.length > 0 && typeof AD_LINKS !== 'undefined') {
+                    AD_LINKS.length = 0;
+                    data.ads.forEach(link => AD_LINKS.push(link));
+                }
+            } catch (e) {}
+        })();
+
+        // Hàm gửi dữ liệu lên Google Sheet (visit, watch, ad_click)
+        async function sendToSheet(payload) {
+            try {
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                return await res.json();
+            } catch (e) {
+                return { ok: false };
+            }
+        }
+
+        // Tự ghi nhận 1 lượt vào web khi mở trang
+        (function logVisitOnce() {
+            if (!sessionStorage.getItem('kaito_visit_logged')) {
+                sessionStorage.setItem('kaito_visit_logged', '1');
+                const device = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop';
+                const user = (typeof currentUser !== 'undefined' && currentUser && currentUser.name) ? currentUser.name : 'Khách';
+                sendToSheet({
+                    action: 'visit',
+                    sessionId: (typeof getSessionId === 'function') ? getSessionId() : ('sess_' + Date.now()),
+                    username: user,
+                    device: device
+                });
+            }
+        })();
     </script>
 </body>
 </html>
