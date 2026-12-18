@@ -2613,5 +2613,186 @@
             }
         })();
     </script>
+    <!-- NHẠC NỀN TỰ PHÁT KHI VÀO WEB, TỰ TẮT KHI NGHE AUDIO -->
+<audio id="bg-music" loop preload="auto">
+    <!-- Thay đường link MP3 nhạc nền của bạn vào đây -->
+    <source src="<!-- NHẠC NỀN TỰ PHÁT KHI VÀO WEB, TỰ TẮT KHI NGHE AUDIO -->
+<audio id="bg-music" loop preload="auto">
+    <!-- Thay đường link MP3 nhạc nền của bạn vào đây -->
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<button id="bg-music-btn" onclick="toggleBgMusic()" title="Bật/Tắt nhạc nền"
+    style="position:fixed; bottom:130px; left:18px; z-index:999; width:40px; height:40px; border-radius:50%;
+           background:linear-gradient(135deg, #15803d, #16a34a); color:#fff; border:1px solid rgba(250,204,21,0.5);
+           cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,0.4); font-size:16px; display:flex; align-items:center; justify-content:center;">
+    <i id="bg-music-icon" class="fa-solid fa-music"></i>
+</button>
+
+<script>
+(function () {
+    const bg = document.getElementById('bg-music');
+    const icon = document.getElementById('bg-music-icon');
+    if (!bg) return;
+
+    bg.volume = 0.25; // Âm lượng nhạc nền (0.0 -> 1.0), để nhẹ 25% cho êm
+    let userMuted = false;
+
+    function updateBgIcon() {
+        if (!icon) return;
+        icon.className = bg.paused ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-music';
+    }
+
+    function playBg() {
+        if (userMuted) return;
+        // Chỉ phát khi KHÔNG đang ở trang chi tiết Audio và Audio chính KHÔNG đang phát
+        const detailView = document.getElementById('detail-view');
+        const mainAudio = document.getElementById('global-audio');
+        const isViewingDetail = detailView && detailView.style.display === 'block';
+        const isPlayingMain = mainAudio && !mainAudio.paused && mainAudio.src;
+        if (isViewingDetail || isPlayingMain) return;
+
+        bg.play().then(updateBgIcon).catch(() => {});
+    }
+
+    function pauseBg() {
+        bg.pause();
+        updateBgIcon();
+    }
+
+    window.toggleBgMusic = function () {
+        if (bg.paused) {
+            userMuted = false;
+            playBg();
+        } else {
+            userMuted = true;
+            pauseBg();
+        }
+    };
+
+    // 1. Thử tự phát ngay khi vào web
+    playBg();
+
+    // 2. Nếu trình duyệt chặn, tự phát ngay ở lần click/chạm đầu tiên của người dùng
+    ['click', 'touchstart'].forEach(evt => {
+        document.addEventListener(evt, function firstTap() {
+            playBg();
+            document.removeEventListener(evt, firstTap);
+        }, { once: true });
+    });
+
+    // 3. Tự tắt nhạc nền khi người dùng bấm vào một Audio (openDetail)
+    const origOpenDetail = window.openDetail;
+    if (typeof origOpenDetail === 'function') {
+        window.openDetail = function () {
+            pauseBg();
+            return origOpenDetail.apply(this, arguments);
+        };
+    }
+
+    // 4. Tự tắt nhạc nền khi trình phát Audio chính bắt đầu chạy
+    const mainAudio = document.getElementById('global-audio');
+    if (mainAudio) {
+        mainAudio.addEventListener('play', pauseBg);
+    }
+
+    // 5. Khi bấm quay về Trang chủ (goHome) thì tự bật lại nhạc nền (nếu Audio chính không chạy)
+    const origGoHome = window.goHome;
+    if (typeof origGoHome === 'function') {
+        window.goHome = function () {
+            const res = origGoHome.apply(this, arguments);
+            setTimeout(playBg, 150);
+            return res;
+        };
+    }
+})();
+</script>">
+</audio>
+
+<button id="bg-music-btn" onclick="toggleBgMusic()" title="Bật/Tắt nhạc nền"
+    style="position:fixed; bottom:130px; left:18px; z-index:999; width:40px; height:40px; border-radius:50%;
+           background:linear-gradient(135deg, #15803d, #16a34a); color:#fff; border:1px solid rgba(250,204,21,0.5);
+           cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,0.4); font-size:16px; display:flex; align-items:center; justify-content:center;">
+    <i id="bg-music-icon" class="fa-solid fa-music"></i>
+</button>
+
+<script>
+(function () {
+    const bg = document.getElementById('bg-music');
+    const icon = document.getElementById('bg-music-icon');
+    if (!bg) return;
+
+    bg.volume = 0.25; // Âm lượng nhạc nền (0.0 -> 1.0), để nhẹ 25% cho êm
+    let userMuted = false;
+
+    function updateBgIcon() {
+        if (!icon) return;
+        icon.className = bg.paused ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-music';
+    }
+
+    function playBg() {
+        if (userMuted) return;
+        // Chỉ phát khi KHÔNG đang ở trang chi tiết Audio và Audio chính KHÔNG đang phát
+        const detailView = document.getElementById('detail-view');
+        const mainAudio = document.getElementById('global-audio');
+        const isViewingDetail = detailView && detailView.style.display === 'block';
+        const isPlayingMain = mainAudio && !mainAudio.paused && mainAudio.src;
+        if (isViewingDetail || isPlayingMain) return;
+
+        bg.play().then(updateBgIcon).catch(() => {});
+    }
+
+    function pauseBg() {
+        bg.pause();
+        updateBgIcon();
+    }
+
+    window.toggleBgMusic = function () {
+        if (bg.paused) {
+            userMuted = false;
+            playBg();
+        } else {
+            userMuted = true;
+            pauseBg();
+        }
+    };
+
+    // 1. Thử tự phát ngay khi vào web
+    playBg();
+
+    // 2. Nếu trình duyệt chặn, tự phát ngay ở lần click/chạm đầu tiên của người dùng
+    ['click', 'touchstart'].forEach(evt => {
+        document.addEventListener(evt, function firstTap() {
+            playBg();
+            document.removeEventListener(evt, firstTap);
+        }, { once: true });
+    });
+
+    // 3. Tự tắt nhạc nền khi người dùng bấm vào một Audio (openDetail)
+    const origOpenDetail = window.openDetail;
+    if (typeof origOpenDetail === 'function') {
+        window.openDetail = function () {
+            pauseBg();
+            return origOpenDetail.apply(this, arguments);
+        };
+    }
+
+    // 4. Tự tắt nhạc nền khi trình phát Audio chính bắt đầu chạy
+    const mainAudio = document.getElementById('global-audio');
+    if (mainAudio) {
+        mainAudio.addEventListener('play', pauseBg);
+    }
+
+    // 5. Khi bấm quay về Trang chủ (goHome) thì tự bật lại nhạc nền (nếu Audio chính không chạy)
+    const origGoHome = window.goHome;
+    if (typeof origGoHome === 'function') {
+        window.goHome = function () {
+            const res = origGoHome.apply(this, arguments);
+            setTimeout(playBg, 150);
+            return res;
+        };
+    }
+})();
+</script>
 </body>
 </html>
